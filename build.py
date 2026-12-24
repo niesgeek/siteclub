@@ -1,0 +1,772 @@
+#!/usr/bin/env python3
+"""Generate the static site from data/*.json into the repo root.
+
+Usage: python3 build.py
+The generated HTML is committed so the repo can be deployed as-is
+(Cloudflare Pages / GitHub Pages, no build command). Re-run after
+editing data/*.json.
+"""
+import json, os, html, shutil
+from xml.sax.saxutils import escape as xesc
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(ROOT, 'data')
+
+def load(name):
+    with open(os.path.join(DATA, name), encoding='utf-8') as f:
+        return json.load(f)
+
+works = load('works.json')
+creators = load('creators.json')
+magazine = load('magazine.json')
+collections = load('collections.json')
+pages = load('pages.json')
+meta = load('meta.json')
+by_id = {w['id']: w for w in works}
+creator_by_id = {c['id']: c for c in creators}
+TYPES = [('personal', '个人主页'), ('blog', '博客与文字'), ('game', '网页小游戏'),
+         ('tool', '实用工具'), ('interactive', '互动与艺术'), ('knowledge', '知识与图解')]
+TYPE_LABEL = dict(TYPES)
+
+def e(s):
+    return html.escape(str(s if s is not None else ''), quote=True)
+
+LOGO = ('<svg viewBox="0 0 48 44" width="40" height="37" aria-hidden="true">'
+        '<circle fill="#ffbc38" cx="34" cy="11" r="8"/>'
+        '<path fill="#1e885a" d="M2 33 17 8q2-3 5 0l14 22-6 5-10-14L10 37q-3 4-7 1t-1-5"/>'
+        '<path fill="#0b6048" d="M9 38c8-14 18-22 32-18Q27 22 22 40Z"/>'
+        '<path fill="#83b83a" d="M25 40q5-15 18-17l4 10q2 7-5 7Z"/></svg>')
+
+NAV = [('/', '发现'), ('/explore/works/', '作品库'), ('/explore/magazine/', '杂志'),
+       ('/explore/submit/', '提交作品')]
+MOBILE_NAV = [('/', '发现'), ('/explore/works/', '作品库'), ('/explore/roam/', '任意门'),
+              ('/explore/magazine/', '杂志'), ('/explore/saved/', '收藏')]
+
+def header(current=''):
+    nav = ''.join(
+        f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}'
+        f'{" class=\"submit\"" if u == "/explore/submit/" else ""}>{t}</a>' for u, t in NAV)
+    mobile = ''.join(
+        f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in MOBILE_NAV)
+    return f'''<a class="skip" href="#main">跳到主要内容</a>
+<header class="masthead"><div class="masthead-inner">
+<a class="wordmark" href="/">{LOGO}<strong>旷野</strong><span>Wilderness</span></a>
+<nav class="main-nav" aria-label="主导航">{nav}</nav>
+<div class="masthead-right">
+<a class="tutorial" href="/explore/make/">试着做个网站</a>
+<a class="dalan-pill" href="/explore/dalan/"><img src="https://www.wsite.club/explore/assets/dalan/crystal.webp" alt=""><span>达兰远征</span></a>
+<a class="icon-btn" href="/explore/saved/">收藏</a>
+<a class="icon-btn" href="/explore/account/" data-account-label>登录 / 注册</a>
+<div class="appearance">
+<button class="icon-btn" data-appearance-toggle aria-haspopup="true">外观</button>
+<div class="appearance-panel">
+<h3>配色</h3><div class="seg">
+<button data-appearance="palette:meadow">原野绿</button>
+<button data-appearance="palette:terracotta">暖纸与陶红</button>
+<button data-appearance="palette:ochre">浅灰与赭黄</button></div>
+<h3>明暗</h3><div class="seg">
+<button data-appearance="theme:auto">跟随系统</button>
+<button data-appearance="theme:light">浅色</button>
+<button data-appearance="theme:dark">深色</button></div>
+<h3>页面动效</h3><div class="seg">
+<button data-appearance="motion:on">开</button>
+<button data-appearance="motion:off">关</button></div>
+</div></div>
+<a class="icon-btn gh-link" href="https://github.com/wsite-club" target="_blank" rel="noopener">GitHub</a>
+</div></div></header>
+<nav class="mobile-nav" aria-label="移动导航">{mobile}</nav>'''
+
+def footer():
+    return f'''<footer>
+<div class="footer-grid">
+<div><a class="wordmark" href="/">{LOGO}<strong>旷野</strong><span>Wilderness</span></a>
+<p>让互联网的每个小角落，<br>都有被发现的可能。</p>
+<ul><li>联系邮箱 <a href="mailto:reply@wsite.club">reply@wsite.club</a></li>
+<li>B 站 <a href="https://space.bilibili.com/495814929" target="_blank" rel="noopener">旷野-Wilderness</a></li></ul></div>
+<div><h3>从这里出发</h3><ul>
+<li><a href="/explore/works/">浏览作品</a></li>
+<li><a href="/explore/roam/">随机漫游</a></li>
+<li><a href="/explore/collections/">阅读专题</a></li>
+<li><a href="/explore/magazine/">旷野周刊</a></li>
+<li><a href="/explore/make/">试着做个网站</a></li></ul></div>
+<div><h3>一起把路修出来</h3><ul>
+<li><a href="/explore/submit/">提交 / 推荐作品</a></li>
+<li><a href="/explore/status/">查询进度</a></li>
+<li><a href="/explore/feedback/">纠错 · 认领 · 下架</a></li>
+<li><a href="https://github.com/wsite-club" target="_blank" rel="noopener">GitHub 组织</a></li>
+<li><a href="/explore/feedback/?kind=site">网站反馈</a></li></ul></div>
+<div><h3>关于旷野</h3><ul>
+<li><a href="/explore/about/">我们为什么做这个</a></li>
+<li><a href="/explore/guidelines/">收录与推荐原则</a></li>
+<li><a href="/explore/privacy/">隐私与使用说明</a></li>
+<li><a href="/explore/feed.xml">RSS 订阅</a></li>
+<li><a href="/explore/support/">加个鸡腿</a></li></ul></div>
+</div>
+<div class="footer-bottom">© 2026 旷野 · 为独立创作留一片生长的地方。{len(works)} 件公开作品 · 静态复刻版，数据快照 {meta['snapshotDate']}</div>
+</footer>'''
+
+def page(title, body, current='', page_id='', description=''):
+    desc = description or '发现独立创作者的网站：个人主页、博客、小游戏、实用工具与互动艺术。让互联网的每个小角落，都有被发现的可能。'
+    return f'''<!DOCTYPE html>
+<html lang="zh-CN" data-palette="meadow" data-theme="light" data-motion="on">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5ef"><title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="旷野周刊" href="/explore/magazine/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="旷野的新发现" href="/explore/feed.xml">
+</head>
+<body data-page="{page_id}">
+{header(current)}
+<main id="main">{body}</main>
+{footer()}
+<script src="/assets/app.js" defer></script>
+</body></html>'''
+
+def write(path, content):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as f:
+        f.write(content)
+
+def access_notes(w):
+    notes = ''.join(
+        f'<span data-state="{e(w["access"][k]["state"])}">{e(w["access"][k]["label"])}</span>'
+        for k in ('network', 'mobile', 'login', 'chinese') if k in w.get('access', {}))
+    return f'<div class="access-notes">{notes}</div>'
+
+def cover(w, cls='cover'):
+    inner = (f'<img src="{e(w["cover"])}" alt="{e(w["coverAlt"] or w["title"])}" loading="lazy">'
+             if w.get('cover') else '<span class="cover-fallback">✦</span>')
+    return f'<a class="{cls}" href="/explore/works/{w["id"]}/">{inner}</a>'
+
+def light_btn(w):
+    return (f'<button type="button" class="mini-btn" data-action="light" data-id="{w["id"]}" '
+            f'data-base="{w["lights"]}" aria-pressed="false" title="点亮作品">✦ <span data-count>{w["lights"]}</span></button>')
+
+def save_btn(w):
+    return (f'<button type="button" class="mini-btn" data-action="save" data-id="{w["id"]}" '
+            f'aria-pressed="false"><span data-label>收藏</span></button>')
+
+def card_actions(w):
+    return (f'<div class="card-actions"><a class="outbound" href="{e(w["url"])}" target="_blank" '
+            f'rel="noopener noreferrer">{e(w.get("outboundLabel") or "打开原站")} ↗</a>'
+            f'{light_btn(w)}{save_btn(w)}</div>')
+
+def work_card(w):
+    date = w['addedAt'][5:].replace('-', ' 月 ') + ' 日' if w.get('addedAt') else ''
+    return f'''<li class="work-card">{cover(w)}
+<div class="card-body">
+<p class="card-topline"><span class="card-kind">{e(w['typeLabel'])}</span>
+<a class="card-creator" href="/explore/creators/{w['creatorId']}/">{e(w['creatorName'])}</a></p>
+<h3><a href="/explore/works/{w['id']}/">{e(w['title'])}</a></h3>
+<p class="card-intro">{e(w['intro'])}</p>
+{access_notes(w)}
+<div class="card-activity"><span>{e(date)}收录</span><span>{w['views']} 次浏览</span></div>
+{card_actions(w)}
+</div></li>'''
+
+def feature_card(w, lead=False):
+    return f'''<article class="feature-card{' feature-lead' if lead else ''}">{cover(w)}
+<div class="feature-copy">
+<p class="card-topline"><span class="card-kind">{e(w['typeLabel'])}</span>
+<a class="card-creator" href="/explore/creators/{w['creatorId']}/">{e(w['creatorName'])}</a></p>
+<h3><a href="/explore/works/{w['id']}/">{e(w['title'])}</a></h3>
+<p class="card-intro">{e(w['intro'])}</p>
+{access_notes(w)}
+{card_actions(w)}
+</div></article>'''
+
+def blocks_html(blocks, skip_first_h1=True):
+    out, skipped = [], False
+    for b in blocks:
+        tag = b['tag']
+        if tag == 'h1' and skip_first_h1 and not skipped:
+            skipped = True
+            continue
+        if tag == 'img':
+            out.append(f'<img src="{e(b["src"])}" alt="{e(b.get("alt", ""))}" loading="lazy">')
+            continue
+        text = b.get('text', '')
+        if not text:
+            continue
+        if tag in ('h1', 'h2', 'h3', 'h4'):
+            out.append(f'<{tag}>{e(text)}</{tag}>')
+        elif tag == 'li':
+            out.append(f'<li>{e(text)}</li>')
+        else:
+            out.append(f'<p>{e(text)}</p>')
+        if b.get('workId') and b['workId'] in by_id:
+            w = by_id[b['workId']]
+            out.append(f'<div class="work-ref"><span><b>{e(w["title"])}</b> · {e(w["creatorName"])}</span>'
+                       f'<a class="text-link" href="/explore/works/{w["id"]}/">作品档案 →</a></div>')
+    return '\n'.join(out)
+
+# ---------------- home ----------------
+def build_home():
+    home_works = [by_id[i] for i in meta['homeOrder'] if i in by_id]
+    featured, more = home_works[:3], home_works[3:9]
+    type_chips = ''.join(
+        f'<a class="chip" href="/explore/works/?type={t}">{label}<b>{sum(1 for w in works if w["type"] == t)}</b></a>'
+        for t, label in TYPES)
+    latest = magazine[-1]
+    topics = ''.join(
+        f'<li><a href="/explore/collections/{c["slug"]}/"><b>{e(c["title"])}</b></a>'
+        f'<p>{e(next((b["text"] for b in c["blocks"] if b["tag"] == "p"), ""))}</p></li>'
+        for c in collections[:2])
+    body = f'''
+<section class="hero"><div class="wrap">
+<span class="hero-kicker">起风</span>
+<h1>给互联网留一片旷野</h1>
+<p class="hero-sub">旷野收录个人博客、独立游戏、创意网页，还有那些纯粹为了好玩做出来的奇怪小工具。</p>
+<form class="searchbar" action="/explore/works/" method="get" role="search">
+<label class="field"><span aria-hidden="true">⌕</span>
+<input type="search" name="q" placeholder="搜索作品、作者、关键词或网址" maxlength="160"></label>
+<button class="btn" type="submit">搜索</button>
+<a class="btn ghost" href="/explore/roam/">互联网任意门</a>
+</form>
+<nav class="type-chips" aria-label="作品类型">{type_chips}</nav>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="section-line"><h2>编辑推荐</h2>
+<span><button class="btn ghost" data-shuffle>换一组</button>
+<a class="text-link" href="/explore/works/?filters=1">浏览全部作品 →</a></span></div>
+<div class="showcase" data-showcase>
+{''.join(feature_card(w, i == 0) for i, w in enumerate(featured))}
+</div>
+<div class="tracks-banner">
+<div><span class="kicker" style="color:inherit">投稿计划</span>
+<h2>旷野寻踪</h2><p>寻找 100 个稀奇古怪的野生网站</p></div>
+<div class="spacer"></div>
+<div><p>已收录 <b>14 / 100</b></p><div class="meter"><i style="width:14%"></i></div></div>
+<a class="btn lime" href="/explore/activities/wilderness-tracks/">查看活动</a>
+</div>
+</div></section>
+<section class="block"><div class="wrap"><div class="home-grid">
+<div>
+<div class="section-line"><h2>更多推荐</h2>
+<a class="text-link" href="/explore/works/?network=direct&mobile=yes&login=no">更多可直接体验的作品 →</a></div>
+<ul class="work-grid">{''.join(work_card(w) for w in more)}</ul>
+</div>
+<aside class="reading-col">
+<div class="side-card"><span class="kicker">旷野周刊 · 第 {latest['issue']:03d} 期</span>
+<h3><a href="/explore/magazine/{latest['slug']}/">{e(latest['title'])}</a></h3>
+<p>{e(next((b['text'] for b in latest['blocks'] if b['tag'] == 'p' and len(b['text']) > 10), '')[:90])}</p>
+<a class="text-link" href="/explore/magazine/{latest['slug']}/">读这一期 →</a></div>
+<div class="rank-links">
+<a href="/explore/rankings/">每周点亮榜<small>最近 7 天</small></a>
+<a href="/explore/rankings/?period=all">总点亮榜<small>累计点亮</small></a>
+</div>
+<div class="side-card"><span class="kicker">专题</span>
+<p>围绕一个问题，跟着几件作品读下去。</p>
+<ul class="topic-list">{topics}</ul>
+<a class="text-link" href="/explore/collections/">查看全部专题 →</a></div>
+</aside>
+</div></div></section>'''
+    write('index.html', page('旷野·Wilderness · 独立互联网的发现入口', body, current='/', page_id='home'))
+
+# ---------------- works ----------------
+def build_works():
+    type_opts = '<option value="">全部类型</option>' + ''.join(
+        f'<option value="{t}">{label}</option>' for t, label in TYPES)
+    body = f'''
+<div class="wrap">
+<div class="page-head"><span class="kicker">作品库</span><h1>作品库</h1>
+<p><a class="text-link" href="/explore/creators/">找作者</a> ·
+<a class="text-link" href="/explore/work-history/">作品库历史</a></p></div>
+<form class="query-box" data-works-form>
+<div class="query-row"><label class="field">
+<input type="search" name="q" placeholder="搜索作品、作者、关键词或网址" maxlength="160"></label>
+<button class="btn" type="submit">查找作品</button></div>
+<div class="filter-row">
+<div class="checks" role="group" aria-label="访问条件">
+<label><input type="checkbox" name="network">无需 VPN</label>
+<label><input type="checkbox" name="mobile">手机友好</label>
+<label><input type="checkbox" name="login">免登录</label>
+<label><input type="checkbox" name="chinese">支持中文</label></div>
+<label>作品类型<select name="type">{type_opts}</select></label>
+<label>语言<select name="lang"><option value="">全部语言</option>
+<option value="zh">中文</option><option value="en">英文</option><option value="ja">日文</option>
+<option value="pt">葡萄牙文</option><option value="multi">多语言</option></select></label>
+<label>此刻心情<select name="mood"><option value="">随便逛逛</option>
+<option value="relax">放空两分钟</option><option value="play">玩一小会</option>
+<option value="learn">长点知识</option><option value="read">读点好文</option>
+<option value="inspire">找点灵感</option><option value="solve">解决小事</option></select></label>
+</div></form>
+<nav class="sort-tabs" aria-label="作品排序">
+<button data-sort="diverse" aria-pressed="true">多样发现</button>
+<button data-sort="rank" aria-pressed="false">综合排序</button>
+<button data-sort="new" aria-pressed="false">最近收录</button>
+<button data-sort="title" aria-pressed="false">名称排序</button></nav>
+<div class="section-line"><h2 data-result-count>… 件作品</h2>
+<span><a class="chip" href="/explore/works/?lit=1">✦ 已点亮</a>
+<a class="chip" href="/explore/works/?new=1">近 7 天新收录</a>
+<a class="text-link" href="/explore/works/?filters=1">清除筛选</a></span></div>
+<ul class="work-grid" data-works-grid></ul>
+<nav class="pagination" data-pagination aria-label="分页"></nav>
+</div>'''
+    write('explore/works/index.html', page('作品库 · 旷野·Wilderness', body,
+          current='/explore/works/', page_id='works'))
+
+def build_work_details():
+    for idx, w in enumerate(works):
+        creator = creator_by_id.get(w['creatorId'], {})
+        related = [x for x in works if x['id'] != w['id'] and
+                   (x['creatorId'] == w['creatorId'] or x['type'] == w['type'])][:3]
+        guide = w.get('guide') or {}
+        guide_html = ''
+        if guide.get('lead'):
+            guide_html = (f'<div class="guide-box"><b>可以这样试</b><p>{e(guide["lead"])}</p>'
+                          f'<a class="btn" href="{e(w["url"])}" target="_blank" rel="noopener noreferrer">'
+                          f'{e(guide.get("action") or w.get("outboundLabel") or "打开原站")} ↗</a></div>')
+        lang = {'zh': '中文', 'en': '英文', 'ja': '日文', 'pt': '葡萄牙文', 'multi': '多语言'}.get(w.get('language'), w.get('language', ''))
+        cover_html = (f'<img src="{e(w["cover"])}" alt="{e(w["coverAlt"] or w["title"])}">'
+                      if w.get('cover') else '<span class="cover-fallback" style="aspect-ratio:16/9">✦</span>')
+        body = f'''
+<div class="wrap">
+<nav class="breadcrumb"><a href="/">发现</a> / <a href="/explore/works/">作品库</a> / {e(w['title'])}</nav>
+<div class="detail-grid">
+<div><div class="detail-cover">{cover_html}</div>
+{guide_html}
+<section class="block"><div class="section-line"><h2>相关作品</h2></div>
+<ul class="work-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+{''.join(work_card(x) for x in related)}</ul></section>
+</div>
+<aside class="detail-side">
+<p class="card-topline"><span class="card-kind">{e(w['typeLabel'])}</span>
+<a class="card-creator" href="/explore/creators/{w['creatorId']}/">{e(w['creatorName'])}</a></p>
+<h1>{e(w['fullTitle'] or w['title'])}</h1>
+<p>{e(w['description'] or w['intro'])}</p>
+{access_notes(w)}
+<div class="detail-actions">
+<a class="btn" href="{e(w['url'])}" target="_blank" rel="noopener noreferrer">{e(w.get('outboundLabel') or '打开原站')} ↗</a>
+{light_btn(w)}{save_btn(w)}
+<button type="button" class="mini-btn" data-action="share" data-id="{w['id']}">分享</button>
+</div>
+<table class="meta-table">
+<tr><th>创作者</th><td><a class="text-link" href="/explore/creators/{w['creatorId']}/">{e(w['creatorName'])}</a></td></tr>
+<tr><th>类型</th><td>{e(w['typeLabel'])}</td></tr>
+<tr><th>收录日期</th><td>{e(w['addedAt'])}</td></tr>
+<tr><th>浏览</th><td>{w['views']} 次</td></tr>
+<tr><th>点亮</th><td>{w['lights']} 次</td></tr>
+<tr><th>语言</th><td>{e(lang)}</td></tr>
+<tr><th>原站</th><td><a class="text-link" href="{e(w['url'])}" target="_blank" rel="noopener noreferrer">{e(w['url'])}</a></td></tr>
+</table>
+<div class="side-card"><span class="kicker">创作者</span>
+<h3><a href="/explore/creators/{w['creatorId']}/">{e(w['creatorName'])}</a></h3>
+<p>{len(creator.get('workIds', []))} 件作品收录在旷野</p>
+<a class="text-link" href="/explore/creators/{w['creatorId']}/">看作者主页 →</a></div>
+<p style="margin-top:18px"><a class="text-link" href="/explore/feedback/?kind=work">介绍有误或链接失效？反馈一下</a></p>
+</aside></div></div>'''
+        write(f'explore/works/{w["id"]}/index.html',
+              page(f'{w["title"]} · 旷野', body, current='/explore/works/',
+                   page_id='work', description=w['intro']))
+
+# ---------------- creators ----------------
+def build_creators():
+    featured = [c for c in creators if len(c['workIds']) >= 3][:3]
+    feat_html = ''.join(
+        f'<div class="side-card"><div class="avatar">{e(c["name"].lstrip("@")[:1].upper())}</div>'
+        f'<h3><a href="/explore/creators/{c["id"]}/">{e(c["name"])}</a></h3>'
+        f'<p>{len(c["workIds"])} 件作品</p><ul class="topic-list">' +
+        ''.join(f'<li><a href="/explore/works/{wid}/">{e(by_id[wid]["title"])}</a></li>'
+                for wid in c['workIds'][:3] if wid in by_id) + '</ul></div>'
+        for c in featured)
+    body = f'''
+<div class="wrap">
+<div class="page-head"><span class="kicker">创作者</span><h1>创作者</h1>
+<p><a class="text-link" href="/explore/works/">按作品找</a> · 按作者找</p></div>
+<form class="query-box" data-creators-form><div class="query-row">
+<label class="field"><input type="search" name="q" placeholder="搜索作者或作品名"></label>
+<button class="btn" type="submit">查找作者</button></div></form>
+<div class="section-line"><h2>从这几位逛起</h2></div>
+<div class="issue-cards">{feat_html}</div>
+<div class="section-line" style="margin-top:36px"><h2>全部作者</h2><span data-result-count></span></div>
+<ul class="creator-grid" data-creators-grid></ul>
+<nav class="pagination" data-pagination aria-label="分页"></nav>
+</div>'''
+    write('explore/creators/index.html', page('创作者 · 旷野·Wilderness', body,
+          current='/explore/works/', page_id='creators'))
+    for c in creators:
+        cworks = [by_id[i] for i in c['workIds'] if i in by_id]
+        url_html = (f'<p>主页：<a class="text-link" href="{e(c["url"])}" target="_blank" '
+                    f'rel="noopener noreferrer">{e(c["url"])}</a></p>') if c.get('url') else ''
+        body = f'''
+<div class="wrap">
+<nav class="breadcrumb"><a href="/">发现</a> / <a href="/explore/creators/">创作者</a> / {e(c['name'])}</nav>
+<div class="page-head"><div class="avatar">{e(c['name'].lstrip('@')[:1].upper())}</div>
+<h1>{e(c['name'])}</h1>{url_html}<p>{len(cworks)} 件作品收录在旷野</p></div>
+<section class="block"><ul class="work-grid">{''.join(work_card(w) for w in cworks)}</ul></section>
+</div>'''
+        write(f'explore/creators/{c["id"]}/index.html',
+              page(f'{c["name"]} · 旷野创作者', body, current='/explore/works/', page_id='creator'))
+
+# ---------------- magazine & collections ----------------
+def build_magazine():
+    latest = magazine[-1]
+    cards = ''.join(
+        f'<a class="issue-card" data-issue-card href="/explore/magazine/{m["slug"]}/">'
+        f'<span class="kicker">第 {m["issue"]:03d} 期 · {e(m["date"])}</span>'
+        f'<h3>{e(m["title"])}</h3>'
+        f'<p>{e(next((b["text"] for b in m["blocks"] if b["tag"] == "p" and len(b["text"]) > 12), "")[:80])}</p></a>'
+        for m in reversed(magazine))
+    body = f'''
+<div class="wrap">
+<div class="page-head"><span class="kicker">每周日发刊</span><h1>旷野周刊</h1>
+<p><a class="text-link" href="/explore/magazine/feed.xml">订阅周刊 RSS ↗</a></p></div>
+<div class="side-card" style="margin:20px 0"><span class="kicker">最新一期 · 第 {latest['issue']:03d} 期 · {e(latest['date'])}</span>
+<h3 style="font-size:28px"><a href="/explore/magazine/{latest['slug']}/">{e(latest['title'])}</a></h3>
+<p>{e(next((b['text'] for b in latest['blocks'] if b['tag'] == 'p' and len(b['text']) > 12), '')[:140])}</p>
+<a class="btn" href="/explore/magazine/{latest['slug']}/">读这一期 →</a></div>
+<form class="query-box" data-magazine-form><div class="query-row">
+<label class="field"><input type="search" name="q" placeholder="搜索期号或主题"></label>
+<button class="btn" type="submit">查找</button></div></form>
+<div class="section-line"><h2>全部往期</h2></div>
+<div class="issue-cards">{cards}</div>
+</div>'''
+    write('explore/magazine/index.html', page('旷野周刊 · 旷野杂志', body,
+          current='/explore/magazine/', page_id='magazine'))
+    for i, m in enumerate(magazine):
+        prev = magazine[i - 1] if i > 0 else None
+        nxt = magazine[i + 1] if i + 1 < len(magazine) else None
+        nav = '<nav class="issue-nav">'
+        nav += (f'<a class="btn ghost" href="/explore/magazine/{prev["slug"]}/">← 第 {prev["issue"]:03d} 期</a>'
+                if prev else '<span></span>')
+        nav += (f'<a class="btn ghost" href="/explore/magazine/{nxt["slug"]}/">第 {nxt["issue"]:03d} 期 →</a>'
+                if nxt else '<span></span>')
+        nav += '</nav>'
+        body = f'''
+<article class="article">
+<nav class="breadcrumb"><a href="/explore/magazine/">← 旷野周刊</a></nav>
+<span class="kicker">第 {m['issue']:03d} 期 · {e(m['date'])}</span>
+<h1>{e(m['title'])}</h1>
+<p><button class="mini-btn" data-action="save-issue" data-id="{m['slug']}" aria-pressed="false">收藏本期</button>
+<button class="mini-btn" data-action="share" data-id="{m['slug']}">分享本期 ↗</button></p>
+{blocks_html(m['blocks'])}
+{nav}
+</article>'''
+        write(f'explore/magazine/{m["slug"]}/index.html',
+              page(f'{m["title"]} · 旷野周刊', body, current='/explore/magazine/', page_id='issue'))
+
+def build_collections():
+    cards = ''.join(
+        f'<a class="issue-card" href="/explore/collections/{c["slug"]}/">'
+        f'<span class="kicker">{len(c["workIds"])} 站</span><h3>{e(c["title"])}</h3>'
+        f'<p>{e(next((b["text"] for b in c["blocks"] if b["tag"] == "p"), "")[:90])}</p></a>'
+        for c in collections)
+    body = f'''
+<div class="wrap">
+<div class="page-head"><span class="kicker">旷野专题</span><h1>旷野专题</h1>
+<p>每篇围绕一个问题，带你顺着几件作品逛下去。到原站动手试一试，再看看它们之间的联系。</p></div>
+<section class="block"><div class="issue-cards">{cards}</div></section>
+</div>'''
+    write('explore/collections/index.html', page('旷野专题 · Wilderness', body, page_id='collections'))
+    for c in collections:
+        cworks = [by_id[i] for i in c['workIds'] if i in by_id]
+        others = ''.join(
+            f'<li><a href="/explore/collections/{o["slug"]}/"><b>{e(o["title"])}</b></a></li>'
+            for o in collections if o['slug'] != c['slug'])
+        body = f'''
+<article class="article">
+<nav class="breadcrumb"><a href="/explore/collections/">全部专题</a></nav>
+<span class="kicker">旷野专题 · {len(cworks)} 站</span>
+<h1>{e(c['title'])}</h1>
+{blocks_html(c['blocks'])}
+</article>
+<div class="wrap"><section class="block">
+<div class="section-line"><h2>这篇专题里的作品</h2></div>
+<ul class="work-grid">{''.join(work_card(w) for w in cworks)}</ul>
+<div class="side-card" style="margin-top:28px"><h3>阅读其他专题</h3>
+<ul class="topic-list">{others}</ul></div>
+</section></div>'''
+        write(f'explore/collections/{c["slug"]}/index.html',
+              page(f'{c["title"]} · 旷野专题', body, page_id='collection'))
+
+# ---------------- roam / rankings / saved ----------------
+def build_misc():
+    moods = [('','随便逛逛'),('relax','放空两分钟'),('play','玩一小会'),('learn','长点知识'),
+             ('read','读点好文'),('inspire','找点灵感'),('solve','解决小事')]
+    mood_btns = ''.join(f'<button data-mood="{v}" aria-pressed="{str(v == "").lower()}">{t}</button>'
+                        for v, t in moods)
+    body = f'''
+<div class="wrap">
+<div class="page-head" style="text-align:center"><span class="kicker">互联网任意门</span>
+<h1>任意门</h1><p style="margin:0 auto">不知道逛什么？推开一扇门，随机遇见一件作品。</p></div>
+<nav class="sort-tabs" style="justify-content:center">{mood_btns}</nav>
+<div class="roam-card"><div data-roam></div>
+<p style="text-align:center;margin-top:22px"><button class="btn" data-roam-again>再换一扇门 ↻</button></p></div>
+</div>'''
+    write('explore/roam/index.html', page('互联网任意门 · 旷野', body, page_id='roam'))
+
+    def rank_rows(ids):
+        rows = []
+        for i, wid in enumerate(ids, 1):
+            w = by_id.get(wid)
+            if not w:
+                continue
+            img = f'<img src="{e(w["cover"])}" alt="" loading="lazy">' if w.get('cover') else ''
+            rows.append(f'''<li class="rank-row"><span class="rank-no">{i:02d}</span>{img}
+<div><h3><a href="/explore/works/{w['id']}/">{e(w['title'])}</a></h3>
+<p class="card-intro">{e(w['typeLabel'])} · {e(w['creatorName'])}</p>{access_notes(w)}</div>
+<span class="rank-lights">✦ {w['lights']} 次点亮</span>
+<a class="text-link" href="{e(w['url'])}" target="_blank" rel="noopener noreferrer">{e(w.get('outboundLabel') or '打开原站')} ↗</a>
+{light_btn(w)}</li>''')
+        return ''.join(rows)
+    body = f'''
+<div class="wrap">
+<div class="page-head"><span class="kicker">点亮榜</span><h1>每周点亮榜</h1>
+<p>最近 7 天被点亮最多的作品。</p></div>
+<nav class="sort-tabs">
+<button data-rank-tab="weekly" aria-pressed="true">每周榜</button>
+<button data-rank-tab="all" aria-pressed="false">总榜</button></nav>
+<ol class="rank-list" data-rank-panel="weekly">{rank_rows(meta['rankWeekly'])}</ol>
+<ol class="rank-list" data-rank-panel="all" hidden>{rank_rows(meta['rankAll'])}</ol>
+</div>'''
+    write('explore/rankings/index.html', page('每周点亮榜 · 旷野·Wilderness', body, page_id='rankings'))
+
+    body = '''
+<div class="wrap">
+<div class="page-head"><span class="kicker">收藏夹</span><h1>收藏夹</h1>
+<p data-saved-count></p></div>
+<section class="block"><ul class="work-grid" data-saved-grid></ul></section>
+</div>'''
+    write('explore/saved/index.html', page('收藏夹 · 旷野·Wilderness', body,
+          current='/explore/saved/', page_id='saved'))
+
+# ---------------- account / submit / feedback / status ----------------
+def build_forms():
+    body = '''
+<div class="wrap">
+<div class="page-head"><span class="kicker">漫游者账号</span><h1>我的旷野</h1>
+<p>登录后在不同设备查看收藏，关注感兴趣的主题，参与点亮和评论。</p></div>
+<div class="form-grid">
+<div>
+<div class="side-card" data-profile hidden style="margin-bottom:20px"></div>
+<div class="form-card">
+<div class="tabs" role="tablist">
+<button data-account-tab="login" aria-selected="true">登录</button>
+<button data-account-tab="register" aria-selected="false">注册</button>
+<button data-account-tab="reset" aria-selected="false">找回密码</button></div>
+<form data-login-form data-account-panel="login">
+<div class="field-row"><label>用户名或邮箱</label><input type="text" name="account" required></div>
+<div class="field-row"><label>密码</label><input type="password" name="password" required></div>
+<button class="btn" type="submit">进入旷野</button></form>
+<form data-register-form data-account-panel="register" hidden>
+<div class="field-row"><label>用户名</label><input type="text" name="name" required></div>
+<div class="field-row"><label>邮箱</label><input type="email" name="email" required>
+<small>邮箱只用于验证账号归属，不会公开显示。</small></div>
+<div class="field-row"><label>密码</label><input type="password" name="password" required>
+<small>至少 10 个字符。</small></div>
+<button class="btn" type="submit">完成注册</button></form>
+<form data-reset-form data-account-panel="reset" hidden>
+<div class="field-row"><label>已验证邮箱</label><input type="email" name="email" required></div>
+<div class="field-row"><label>新密码</label><input type="password" name="password" required>
+<small>至少 10 个字符。</small></div>
+<button class="btn" type="submit">重置密码并登录</button></form>
+<p><small>静态复刻版：账号只保存在这台设备的浏览器里，不会上传。</small></p>
+</div></div>
+<aside class="side-card"><h3>所有人先从漫游开始</h3>
+<p>你可以点亮作品、写下评论、关注类型或标签，建立自己的云端收藏夹。注册需要验证邮箱，用来阻挡批量账号和恶意刷票。</p>
+<p>未来如果你持续参与、提交内容稳定被采纳，并保持良好记录，可以申请成为守望者。</p></aside>
+</div></div>'''
+    write('explore/account/index.html', page('我的旷野 · 旷野·Wilderness', body, page_id='account'))
+
+    type_opts = '<option value="">请选择</option>' + ''.join(
+        f'<option value="{t}">{label}</option>' for t, label in TYPES)
+    body = f'''
+<div class="wrap">
+<div class="page-head"><span class="kicker">作品投稿</span><h1>推荐一件作品</h1>
+<p>自己创作的，或偶然发现的，都可以推荐。不收取收录费，不因使用 AI 或没有独立域名而拒绝。</p></div>
+<div class="form-grid">
+<form class="form-card" data-submit-form>
+<div class="stepper"><span data-step-dot="1" class="on">1 一个入口</span>
+<span data-step-dot="2">2 一点介绍</span><span data-step-dot="3">3 检查提交</span></div>
+<div data-step="1">
+<div class="field-row"><label>作品网址 *</label><input type="url" name="url" placeholder="https://…" required></div>
+<div class="field-row"><label>作品名称 *</label><input type="text" name="title" required></div>
+<div class="field-row"><label>它更像哪一类？</label><select name="type">{type_opts}</select></div>
+<div class="field-row"><label>你与作品的关系</label>
+<select name="relation"><option>我推荐别人的作品</option><option>我的作品 / 我代表的团队</option></select></div>
+<div class="field-row"><label>创作者 / 团队</label><input type="text" name="creator"></div>
+<button class="btn" type="button" data-next>继续</button></div>
+<div data-step="2" hidden>
+<div class="field-row"><label>为什么值得别人发现？用自己的话介绍它</label>
+<textarea name="intro" rows="6" maxlength="800" placeholder="20–800 字"></textarea></div>
+<div class="field-row"><label>页面语言</label><select name="lang">
+<option value="zh">中文</option><option value="en">英文</option><option value="ja">日文</option>
+<option value="pt">葡萄牙文</option><option value="multi">多语言</option></select></div>
+<div class="field-row"><label>AI 参与情况（不影响收录资格）</label><select name="ai">
+<option>不说明</option><option>使用了 AI 辅助</option><option>主要由 AI 协作实现</option><option>未使用 AI</option></select></div>
+<div class="field-row"><label>补充说明（可选，500 字以内）</label>
+<textarea name="extra" rows="3" maxlength="500"></textarea></div>
+<button class="btn ghost" type="button" data-prev>上一步</button>
+<button class="btn" type="button" data-next>检查一下</button></div>
+<div data-step="3" hidden>
+<div data-submit-summary class="notice"></div>
+<label style="display:flex;gap:8px;align-items:start;margin:14px 0">
+<input type="checkbox" name="agree">
+<span>我确认这是可公开访问的作品，介绍真实，并同意<a class="text-link" href="/explore/guidelines/">收录原则</a>及<a class="text-link" href="/explore/privacy/">隐私说明</a>。投稿不代表立即收录。</span></label>
+<button class="btn ghost" type="button" data-prev>上一步</button>
+<button class="btn" type="submit">提交给编辑</button>
+<p><small>提交后会生成私密回执，可查询进度或撤回待审核投稿。静态复刻版只保存在本地。</small></p></div>
+</form>
+<aside>
+<div class="side-card"><h3>形式不限，认真创造就很好</h3>
+<p>个人主页、博客、工具、游戏和互动实验，都有自己的位置。模板不是问题，空洞和搬运才是。</p></div>
+<div class="side-card" style="margin-top:16px"><h3>有真实内容</h3>
+<p>可以体验、阅读或使用，不只是一页“即将上线”。</p>
+<h3>尊重原作者</h3><p>不要求独立域名，也不要求开源。需要有自己的贡献，不收钓鱼、侵权搬运和批量空壳。</p>
+<h3>先审核，再相遇</h3><p>投稿进入非公开队列。我们会检查内容、归属和访问条件。</p>
+<p><a class="text-link" href="/explore/guidelines/">阅读完整收录原则</a></p></div>
+<div class="side-card" style="margin-top:16px"><h3>已经投过了？</h3>
+<p><a class="text-link" href="/explore/status/">查处理进度 →</a></p></div>
+</aside></div></div>'''
+    write('explore/submit/index.html', page('提交作品 · 旷野·Wilderness', body,
+          current='/explore/submit/', page_id='submit'))
+
+    body = '''
+<div class="wrap">
+<div class="page-head"><span class="kicker">反馈与认领</span><h1>让这里的每一条路，更可靠一点</h1>
+<p>介绍有误、链接失效、作品认领或申请下架，都可以在这里提出。不会将反馈自动公开。</p></div>
+<div class="form-grid">
+<form class="form-card" data-feedback-form>
+<div class="field-row"><label>反馈类型</label><select name="kind">
+<option value="site">网站反馈</option><option value="work">作品介绍有误</option>
+<option value="link">链接失效</option><option value="claim">作品认领</option>
+<option value="remove">申请下架</option></select></div>
+<div class="field-row"><label>相关网址</label><input type="url" name="url" placeholder="https://…"></div>
+<div class="field-row"><label>详细说明</label><textarea name="detail" rows="6" required></textarea></div>
+<div class="field-row"><label>联系邮箱（可选）</label><input type="email" name="email"></div>
+<button class="btn" type="submit">提交反馈</button>
+<p><small>静态复刻版：反馈只保存在本地浏览器，并生成回执码。</small></p>
+</form>
+<aside class="side-card"><h3>提交前请注意</h3>
+<p>认领作品时，请准备能证明作者身份的公开说明链接。申请下架时，请说明你与作品的关系。</p></aside>
+</div></div>'''
+    write('explore/feedback/index.html', page('反馈与认领 · 旷野·Wilderness', body, page_id='feedback'))
+
+    body = '''
+<div class="wrap">
+<div class="page-head"><span class="kicker">处理进度</span><h1>你的请求，走到哪一站了？</h1>
+<p>输入提交后获得的回执码。回执码不会放进网址，也不需要提供邮箱或身份证明。</p></div>
+<div class="form-grid">
+<form class="form-card" data-status-form>
+<div class="field-row"><label>回执码</label><input type="text" name="code" placeholder="WS-XXXXXX" required></div>
+<button class="btn" type="submit">查询进度</button>
+<div data-status-result></div>
+</form>
+<aside class="side-card"><h3>还没有回执码？</h3>
+<p><a class="text-link" href="/explore/submit/">提交 / 推荐作品 →</a></p></aside>
+</div></div>'''
+    write('explore/status/index.html', page('处理进度 · 旷野·Wilderness', body, page_id='status'))
+
+# ---------------- content pages ----------------
+def content_page(name, path, title, page_id='', extra=''):
+    pg = pages[name]
+    h1 = next((b['text'] for b in pg['blocks'] if b['tag'] == 'h1'), title)
+    body = f'''
+<article class="article"><h1>{e(h1)}</h1>
+{blocks_html(pg['blocks'])}
+{extra}
+</article>'''
+    write(path, page(title, body, page_id=page_id or name))
+
+def build_content():
+    content_page('about', 'explore/about/index.html', '关于 · 旷野')
+    content_page('guidelines', 'explore/guidelines/index.html', '收录原则 · 旷野')
+    content_page('privacy', 'explore/privacy/index.html', '隐私说明 · 旷野')
+    content_page('support', 'explore/support/index.html', '加个鸡腿 · 旷野',
+                 extra='<div class="notice">静态复刻版未包含原站的赞赏二维码。</div>')
+    content_page('work-history', 'explore/work-history/index.html', '作品库历史 · 旷野')
+    # make
+    extra = '''
+<div class="issue-cards" style="margin:26px 0">
+<div class="issue-card"><span class="kicker">1 · 还没有网页</span><h3>从零做网页</h3><p>先选工具，再做第一个网页。</p></div>
+<div class="issue-card"><span class="kicker">2 · 已经有 HTML</span><h3>修改已有网页</h3><p>选中要改的地方，预览和核对变化。</p></div>
+<div class="issue-card"><span class="kicker">3 · 网页已经做好</span><h3>发布到网上</h3><p>拿到朋友也能打开的网址。可以部署到 Cloudflare Pages 或 GitHub Pages。</p></div>
+</div>
+<p>做好了？<a class="text-link" href="/explore/submit/">把作品提交到旷野 →</a></p>'''
+    content_page('make', 'explore/make/index.html', '试着做个网站 · 旷野', extra=extra)
+    # activity
+    recent = sorted(works, key=lambda w: w['addedAt'], reverse=True)[:14]
+    extra = ('<h2>已收录网站</h2><ul class="work-grid" style="grid-template-columns:1fr">'
+             + ''.join(work_card(w) for w in recent) + '</ul>'
+             '<p style="margin-top:20px"><a class="btn" href="/explore/submit/">推荐网站</a></p>')
+    content_page('activity', 'explore/activities/wilderness-tracks/index.html',
+                 '旷野寻踪投稿计划 · 旷野', page_id='activity', extra=extra)
+    # dalan index + episodes
+    eps = ''.join(
+        f'<a class="issue-card" href="/explore/dalan/{i:02d}/"><span class="kicker">开发手记 · 第 {i:02d} 篇</span>'
+        f'<h3>{e(pages[f"dalan-{i:02d}"]["title"].split(" · ")[0])}</h3></a>'
+        for i in range(1, 7))
+    extra = (f'<h2>开发手记</h2><div class="issue-cards">{eps}</div>'
+             '<p style="margin-top:20px"><a class="text-link" href="/explore/dalan/devlog/">B 站开发日志 →</a></p>')
+    content_page('dalan', 'explore/dalan/index.html', '达兰远征 · 开发手记 · 旷野',
+                 page_id='dalan', extra=extra)
+    for i in range(1, 7):
+        content_page(f'dalan-{i:02d}', f'explore/dalan/{i:02d}/index.html',
+                     pages[f'dalan-{i:02d}']['title'], page_id='dalan-episode')
+    content_page('dalan-devlog', 'explore/dalan/devlog/index.html',
+                 'B 站开发日志 · 达兰远征 · 旷野', page_id='dalan-devlog')
+
+# ---------------- feeds / sitemap / 404 ----------------
+def build_feeds():
+    items = ''.join(
+        f'<item><title>{xesc(w["title"])}</title>'
+        f'<link>https://www.wsite.club/explore/works/{w["id"]}/</link>'
+        f'<guid>https://www.wsite.club/explore/works/{w["id"]}/</guid>'
+        f'<description>{xesc(w["intro"])}</description>'
+        f'<pubDate>{w["addedAt"]}T00:00:00Z</pubDate></item>'
+        for w in sorted(works, key=lambda x: x['addedAt'], reverse=True)[:50])
+    write('explore/feed.xml',
+          f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+          f'<title>旷野的新发现</title><link>https://www.wsite.club/</link>'
+          f'<description>独立互联网的发现入口</description>{items}</channel></rss>')
+    items = ''.join(
+        f'<item><title>{xesc(m["title"])}</title>'
+        f'<link>https://www.wsite.club/explore/magazine/{m["slug"]}/</link>'
+        f'<guid>https://www.wsite.club/explore/magazine/{m["slug"]}/</guid></item>'
+        for m in reversed(magazine))
+    write('explore/magazine/feed.xml',
+          f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+          f'<title>旷野周刊</title><link>https://www.wsite.club/explore/magazine/</link>'
+          f'<description>每周日发刊</description>{items}</channel></rss>')
+    urls = ['/', '/explore/works/', '/explore/creators/', '/explore/magazine/',
+            '/explore/collections/', '/explore/roam/', '/explore/rankings/',
+            '/explore/activities/wilderness-tracks/', '/explore/make/', '/explore/about/',
+            '/explore/dalan/']
+    urls += [f'/explore/works/{w["id"]}/' for w in works]
+    urls += [f'/explore/creators/{c["id"]}/' for c in creators]
+    urls += [f'/explore/magazine/{m["slug"]}/' for m in magazine]
+    urls += [f'/explore/collections/{c["slug"]}/' for c in collections]
+    write('sitemap.xml',
+          '<?xml version="1.0" encoding="UTF-8"?>'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+          ''.join(f'<url><loc>https://www.wsite.club{u}</loc></url>' for u in urls) +
+          '</urlset>')
+    write('robots.txt', 'User-agent: *\nDisallow: /explore/api/\nSitemap: /sitemap.xml\n')
+    body = '''
+<div class="wrap"><div class="page-head" style="text-align:center;padding:90px 0">
+<span class="kicker">404</span><h1>这片旷野还没有路</h1>
+<p style="margin:0 auto 24px">你找的页面不存在，或者已经搬走了。</p>
+<a class="btn" href="/">回发现页</a> <a class="btn ghost" href="/explore/roam/">推开任意门</a>
+</div></div>'''
+    write('404.html', page('页面不存在 · 旷野', body, page_id='404'))
+
+def main():
+    build_home()
+    build_works()
+    build_work_details()
+    build_creators()
+    build_magazine()
+    build_collections()
+    build_misc()
+    build_forms()
+    build_content()
+    build_feeds()
+    count = sum(len(files) for _, _, files in os.walk(ROOT))
+    print(f'generated site in {ROOT}: {count} files, {len(works)} works, {len(creators)} creators')
+
+if __name__ == '__main__':
+    main()
