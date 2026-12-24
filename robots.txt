@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /explore/api/
+Sitemap: /sitemap.xml
