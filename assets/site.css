@@ -237,3 +237,19 @@ footer a:hover{color:var(--accent)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 html[data-motion="off"] *{transition:none!important}
+
+/* home hero scene (头图) */
+.hero{min-height:580px;padding:64px 0 84px}
+.hero-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::before{display:none}
+.hero .wrap{z-index:2}
+.hero h1 .hand{position:relative;display:inline-block;color:var(--green);transform:rotate(-2deg)}
+.hero h1 .hand::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;border-radius:99px;background:var(--lime);z-index:-1;transform:rotate(-1deg)}
+.field-kite{position:absolute;z-index:3;width:74px;height:74px;border:0;background:transparent;cursor:grab;touch-action:none;padding:0;filter:drop-shadow(0 8px 14px rgba(33,56,46,.25))}
+.field-kite:active{cursor:grabbing}
+.field-kite small{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.field-gust{position:absolute;z-index:3;top:26px;right:28px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);border-radius:999px;padding:9px 17px;font-weight:700;color:var(--ink);cursor:pointer}
+.field-gust:hover{background:var(--lime);color:#21382e}
+.hero-bank{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:52px;color:var(--paper);z-index:1;pointer-events:none}
+.type-chips .chip svg{flex:none}
+@media (max-width:720px){.hero{min-height:520px}.field-kite{display:none}.field-gust{top:14px;right:14px}}

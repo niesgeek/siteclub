@@ -428,4 +428,165 @@
         : '<div class="notice error">没有找到这个回执码。静态复刻版只保存本机提交的记录。</div>';
     });
   }
+
+  /* ---------- home hero scene (头图): valley canvas + kite + gust ---------- */
+  var scene = $('[data-hero-scene]');
+  if (scene) {
+    var ctx = scene.getContext('2d');
+    var W = 0, H = 0, wind = 0.25, gust = 0, t0 = performance.now();
+    var grass = [], flowers = [], clouds = [], leaves = [];
+    var seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function resize() {
+      var r = scene.parentElement.getBoundingClientRect();
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      scene.width = W * dpr; scene.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed = 7; grass = []; flowers = []; clouds = [];
+      for (var i = 0; i < 260; i++) grass.push({ x: rnd(), y: 0.62 + rnd() * 0.36, h: 12 + rnd() * 30, p: rnd() * 6.28 });
+      for (var j = 0; j < 90; j++) flowers.push({ x: rnd(), y: 0.68 + rnd() * 0.3, c: ['#ee835c', '#ffd36c', '#f2a7bb', '#fff3c9'][j % 4], r: 2 + rnd() * 2.4 });
+      for (var k = 0; k < 6; k++) clouds.push({ x: rnd(), y: 0.05 + rnd() * 0.2, s: 0.6 + rnd() * 0.9, v: 0.004 + rnd() * 0.006 });
+    }
+    function hill(base, amp, color, phase) {
+      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, H);
+      for (var x = 0; x <= W; x += 24) {
+        ctx.lineTo(x, H * base + Math.sin(x / W * 5.2 + phase) * amp + Math.sin(x / W * 11 + phase * 2) * amp * 0.35);
+      }
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    }
+    function tree(x, y, s, dark) {
+      ctx.strokeStyle = dark; ctx.lineWidth = 4 * s; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 3 * s, y - 26 * s, x + 1 * s, y - 44 * s); ctx.stroke();
+      ctx.fillStyle = dark;
+      [[0, -58, 26], [-20, -44, 19], [20, -46, 20]].forEach(function (c) {
+        ctx.beginPath(); ctx.arc(x + c[0] * s, y + c[1] * s, c[2] * s, 0, 6.29); ctx.fill();
+      });
+    }
+    function draw(now) {
+      var t = (now - t0) / 1000;
+      var dark = document.documentElement.dataset.theme === 'dark';
+      var sky = ctx.createLinearGradient(0, 0, 0, H);
+      if (dark) { sky.addColorStop(0, '#132019'); sky.addColorStop(0.62, '#1a2b21'); sky.addColorStop(1, '#22382a'); }
+      else { sky.addColorStop(0, '#eef3df'); sky.addColorStop(0.55, '#f6f5ef'); sky.addColorStop(1, '#e9efd8'); }
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      /* sun / moon */
+      var sx = W * 0.82, sy = H * 0.2;
+      ctx.fillStyle = dark ? '#e8e4c9' : '#ffbc38';
+      ctx.beginPath(); ctx.arc(sx, sy, 34, 0, 6.29); ctx.fill();
+      ctx.fillStyle = dark ? 'rgba(232,228,201,.16)' : 'rgba(255,188,56,.22)';
+      ctx.beginPath(); ctx.arc(sx, sy, 58 + Math.sin(t * 1.4) * 4, 0, 6.29); ctx.fill();
+      /* clouds */
+      ctx.fillStyle = dark ? 'rgba(220,230,215,.14)' : 'rgba(255,255,250,.85)';
+      clouds.forEach(function (c) {
+        var cx = ((c.x + t * c.v * (1 + gust * 3)) % 1.25 - 0.12) * W, cy = c.y * H, s = c.s;
+        [[0, 0, 30], [28, 4, 22], [-28, 5, 20], [8, -10, 20]].forEach(function (p) {
+          ctx.beginPath(); ctx.arc(cx + p[0] * s, cy + p[1] * s, p[2] * s, 0, 6.29); ctx.fill();
+        });
+      });
+      /* birds */
+      ctx.strokeStyle = dark ? 'rgba(220,230,215,.5)' : 'rgba(38,62,53,.55)';
+      ctx.lineWidth = 2; ctx.lineCap = 'round';
+      for (var b = 0; b < 4; b++) {
+        var bx = ((0.16 + b * 0.07 + t * 0.008 * (1 + gust)) % 1.1) * W;
+        var by = H * (0.16 + b * 0.035) + Math.sin(t * 2 + b * 2) * 5;
+        var flap = Math.sin(t * 7 + b * 1.7) * 5;
+        ctx.beginPath();
+        ctx.moveTo(bx - 11, by + flap); ctx.quadraticCurveTo(bx - 4, by - 5, bx, by);
+        ctx.quadraticCurveTo(bx + 4, by - 5, bx + 11, by + flap); ctx.stroke();
+      }
+      /* hills + meadow */
+      hill(0.52, 26, dark ? '#1d3327' : '#cfe0bd', 0.6);
+      hill(0.63, 30, dark ? '#24402f' : '#a9c98e', 2.4);
+      hill(0.76, 24, dark ? '#2b4c36' : '#7fb069', 4.1);
+      /* winding path */
+      ctx.strokeStyle = dark ? 'rgba(238,229,208,.35)' : 'rgba(246,238,214,.9)';
+      ctx.lineWidth = 20; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(W * 0.44, H + 6);
+      ctx.bezierCurveTo(W * 0.5, H * 0.9, W * 0.38, H * 0.84, W * 0.47, H * 0.74);
+      ctx.stroke();
+      ctx.strokeStyle = dark ? 'rgba(238,229,208,.5)' : 'rgba(190,170,130,.8)';
+      ctx.lineWidth = 2; ctx.setLineDash([2, 9]);
+      ctx.beginPath(); ctx.moveTo(W * 0.44, H + 6);
+      ctx.bezierCurveTo(W * 0.5, H * 0.9, W * 0.38, H * 0.84, W * 0.47, H * 0.74);
+      ctx.stroke(); ctx.setLineDash([]);
+      tree(W * 0.9, H * 0.8, 1.15, dark ? '#17301f' : '#2e6b45');
+      tree(W * 0.06, H * 0.86, 0.9, dark ? '#17301f' : '#2e6b45');
+      tree(W * 0.72, H * 0.72, 0.62, dark ? '#1d3a28' : '#3d7d50');
+      /* grass + flowers sway */
+      var sway = (wind + gust) * 14;
+      ctx.lineWidth = 2;
+      grass.forEach(function (g) {
+        var gx = g.x * W, gy = g.y * H;
+        var bend = Math.sin(t * 2.2 + g.p + gx / 90) * (3 + sway);
+        ctx.strokeStyle = dark ? 'rgba(140,190,140,.55)' : 'rgba(46,107,69,.6)';
+        ctx.beginPath(); ctx.moveTo(gx, gy);
+        ctx.quadraticCurveTo(gx + bend * 0.4, gy - g.h * 0.6, gx + bend, gy - g.h); ctx.stroke();
+      });
+      flowers.forEach(function (f) {
+        var fx = f.x * W + Math.sin(t * 2.2 + f.x * 20) * (2 + sway * 0.5), fy = f.y * H;
+        ctx.fillStyle = f.c; ctx.beginPath(); ctx.arc(fx, fy, f.r, 0, 6.29); ctx.fill();
+      });
+      /* gust leaves */
+      if (gust > 0.05 && leaves.length < 46 && Math.random() < 0.5) {
+        leaves.push({ x: -10, y: H * (0.25 + Math.random() * 0.55), v: 2.4 + Math.random() * 3, p: Math.random() * 6.28 });
+      }
+      leaves = leaves.filter(function (l) { return l.x < W + 16; });
+      ctx.fillStyle = dark ? '#b7d991' : '#688a4e';
+      leaves.forEach(function (l) {
+        l.x += l.v * (1 + gust * 2.2); l.y += Math.sin(t * 5 + l.p) * 1.6;
+        ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(t * 4 + l.p);
+        ctx.beginPath(); ctx.ellipse(0, 0, 6, 3, 0, 0, 6.29); ctx.fill(); ctx.restore();
+      });
+      gust *= 0.992;
+      if (document.documentElement.dataset.motion !== 'off') requestAnimationFrame(draw);
+    }
+    resize();
+    window.addEventListener('resize', function () { resize(); if (document.documentElement.dataset.motion === 'off') draw(performance.now()); });
+    requestAnimationFrame(draw);
+
+    /* kite: drag + click to fly */
+    var kite = $('[data-kite]'), hero = scene.parentElement;
+    var kx = 0.68, ky = 0.3, flying = 0;
+    function placeKite() {
+      var r = hero.getBoundingClientRect();
+      kite.style.left = (kx * r.width - 37) + 'px';
+      kite.style.top = (ky * r.height - 37) + 'px';
+    }
+    placeKite(); window.addEventListener('resize', placeKite);
+    var drag = null;
+    kite.addEventListener('pointerdown', function (e) {
+      drag = { x: e.clientX, y: e.clientY, kx: kx, ky: ky, moved: false };
+      kite.setPointerCapture(e.pointerId);
+    });
+    kite.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var r = hero.getBoundingClientRect();
+      var dx = (e.clientX - drag.x) / r.width, dy = (e.clientY - drag.y) / r.height;
+      if (Math.abs(dx) + Math.abs(dy) > 0.01) drag.moved = true;
+      kx = Math.min(0.96, Math.max(0.04, drag.kx + dx));
+      ky = Math.min(0.72, Math.max(0.06, drag.ky + dy));
+      placeKite();
+    });
+    kite.addEventListener('pointerup', function () {
+      if (drag && !drag.moved) flyKite();
+      drag = null;
+    });
+    function flyKite() {
+      gust = Math.min(1.6, gust + 0.9);
+      if (flying) return; flying = 1;
+      var start = performance.now(), sx0 = kx, sy0 = ky;
+      (function step(now) {
+        var p = Math.min(1, (now - start) / 2600);
+        kx = sx0 + Math.sin(p * 6.28) * 0.09;
+        ky = sy0 - Math.sin(p * Math.PI) * 0.2;
+        kite.style.transform = 'rotate(' + Math.sin(p * 12.56) * 14 + 'deg)';
+        placeKite();
+        if (p < 1) requestAnimationFrame(step);
+        else { kite.style.transform = ''; flying = 0; }
+      })(start);
+    }
+    var gustBtn = $('[data-gust]');
+    if (gustBtn) gustBtn.addEventListener('click', function () { gust = Math.min(1.8, gust + 1.1); flyKite(); });
+  }
 })();
