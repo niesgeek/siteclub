@@ -56,24 +56,25 @@ def header(current=''):
 <div class="masthead-right">
 <a class="tutorial" href="/explore/make/">试着做个网站</a>
 <a class="dalan-pill" href="/explore/dalan/"><img src="https://www.wsite.club/explore/assets/dalan/crystal.webp" alt=""><span>达兰远征</span></a>
-<a class="icon-btn" href="/explore/saved/">收藏</a>
-<a class="icon-btn" href="/explore/account/" data-account-label>登录 / 注册</a>
+<a class="icon-btn saved-link" href="/explore/saved/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>收藏</span></a>
 <div class="appearance">
-<button class="icon-btn" data-appearance-toggle aria-haspopup="true">外观</button>
+<button class="icon-btn appearance-toggle" data-appearance-toggle aria-haspopup="true" aria-label="外观" title="外观"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 <div class="appearance-panel">
-<h3>配色</h3><div class="seg">
-<button data-appearance="palette:meadow">原野绿</button>
-<button data-appearance="palette:terracotta">暖纸与陶红</button>
-<button data-appearance="palette:ochre">浅灰与赭黄</button></div>
-<h3>明暗</h3><div class="seg">
+<h3>配色</h3><div class="palette-options">
+<button class="palette-option" data-appearance="palette:meadow"><span class="palette-swatch sw-meadow" aria-hidden="true"></span><span>原野绿</span></button>
+<button class="palette-option" data-appearance="palette:terracotta"><span class="palette-swatch sw-paper" aria-hidden="true"></span><span>暖纸与陶红</span></button>
+<button class="palette-option" data-appearance="palette:ochre"><span class="palette-swatch sw-ochre" aria-hidden="true"></span><span>浅灰与赭黄</span></button></div>
+<h3>明暗</h3><div class="theme-options">
 <button data-appearance="theme:auto">跟随系统</button>
 <button data-appearance="theme:light">浅色</button>
 <button data-appearance="theme:dark">深色</button></div>
-<h3>页面动效</h3><div class="seg">
-<button data-appearance="motion:on">开</button>
-<button data-appearance="motion:off">关</button></div>
+<div class="field-motion">
+<button type="button" role="switch" aria-checked="true" aria-label="页面动效" data-motion-switch><span>页面动效</span><i aria-hidden="true"></i></button>
+<small data-motion-note hidden>已跟随系统减少动态效果</small>
+</div>
 </div></div>
-<a class="icon-btn gh-link" href="https://github.com/wsite-club" target="_blank" rel="noopener">GitHub</a>
+<a class="icon-btn gh-link" href="https://github.com/wsite-club" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 1.6a10.6 10.6 0 0 0-3.36 20.66c.53.1.72-.23.72-.51v-2c-2.96.64-3.58-1.25-3.58-1.25-.49-1.22-1.19-1.55-1.19-1.55-.96-.66.08-.65.08-.65 1.07.08 1.63 1.1 1.63 1.1.95 1.63 2.49 1.16 3.1.9.09-.69.37-1.16.68-1.43-2.36-.27-4.85-1.18-4.85-5.24 0-1.16.42-2.1 1.1-2.85-.12-.27-.48-1.35.1-2.8 0 0 .9-.28 2.92 1.09a10.4 10.4 0 0 1 5.32 0c2.03-1.37 2.92-1.09 2.92-1.09.58 1.45.22 2.53.11 2.8.68.75 1.1 1.69 1.1 2.85 0 4.07-2.49 4.97-4.85 5.23.38.33.72.97.72 1.96v2.93c0 .28.19.61.73.51A10.6 10.6 0 0 0 12 1.6Z"/></svg></a>
+<a class="login-pill" href="/explore/account/" data-account-label>登录 / 注册</a>
 </div></div></header>
 <nav class="mobile-nav" aria-label="移动导航">{mobile}</nav>'''
 
@@ -268,12 +269,14 @@ def build_home():
     </g>
   </svg></span></h1>
 <p class="hero-sub">旷野收录个人博客、独立游戏、创意网页，还有那些纯粹为了好玩做出来的奇怪小工具。</p>
+<div class="field-discover">
 <form class="searchbar" action="/explore/works/" method="get" role="search">
-<label class="field"><span aria-hidden="true">⌕</span>
+<label class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
 <input type="search" name="q" placeholder="搜索作品、作者或网址" maxlength="160"></label>
-<button class="btn" type="submit">搜索</button>
-<a class="btn ghost" href="/explore/roam/">互联网任意门</a>
+<button class="search-submit" type="submit">搜索</button>
 </form>
+<a class="roam-entry" href="/explore/roam/"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-13 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M12 12h.1M16 16h.1M16 8h.1M8 16h.1" stroke-width="2.8"/></g></svg>互联网任意门</a>
+</div>
 <nav class="type-chips" aria-label="按作品类型浏览"><svg class="field-trail" viewBox="0 0 1200 60" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M100 40 Q195 -3 300 22 T500 40 T700 21 T900 40 Q1008 63 1100 20" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/></svg>{type_chips}</nav>
 </div></section>
 <section class="block"><div class="wrap">

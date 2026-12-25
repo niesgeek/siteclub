@@ -31,6 +31,8 @@
       var parts = btn.dataset.appearance.split(':');
       btn.setAttribute('aria-pressed', String((a[parts[0]] || (parts[0] === 'palette' ? 'meadow' : parts[0] === 'theme' ? 'light' : 'on')) === parts[1]));
     });
+    var sw = $('[data-motion-switch]');
+    if (sw) sw.setAttribute('aria-checked', String((a.motion || 'on') === 'on'));
   }
   applyAppearance();
   document.addEventListener('click', function (e) {
@@ -38,6 +40,12 @@
     if (ap) {
       var a = LS.get('appearance', {}), parts = ap.dataset.appearance.split(':');
       a[parts[0]] = parts[1]; LS.set('appearance', a); applyAppearance(); return;
+    }
+    var motionSwitch = e.target.closest('[data-motion-switch]');
+    if (motionSwitch) {
+      var ma = LS.get('appearance', {});
+      ma.motion = (ma.motion || 'on') === 'on' ? 'off' : 'on';
+      LS.set('appearance', ma); applyAppearance(); return;
     }
     var toggle = e.target.closest('[data-appearance-toggle]');
     var box = $('.appearance');
