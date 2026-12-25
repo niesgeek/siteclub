@@ -22,6 +22,7 @@ magazine = load('magazine.json')
 collections = load('collections.json')
 pages = load('pages.json')
 meta = load('meta.json')
+editorial_data = load('editorial.json')
 by_id = {w['id']: w for w in works}
 creator_by_id = {c['id']: c for c in creators}
 TYPES = [('personal', '个人主页'), ('blog', '博客与文字'), ('game', '网页小游戏'),
@@ -149,10 +150,22 @@ def save_btn(w):
     return (f'<button type="button" class="mini-btn" data-action="save" data-id="{w["id"]}" '
             f'aria-pressed="false"><span data-label>收藏</span></button>')
 
-def card_actions(w):
+def card_actions(w, label=None):
     return (f'<div class="card-actions"><a class="outbound" href="{e(w["url"])}" target="_blank" '
-            f'rel="noopener noreferrer">{e(w.get("outboundLabel") or "打开原站")} ↗</a>'
+            f'rel="noopener noreferrer">{e(label or w.get("outboundLabel") or "打开原站")} ↗</a>'
             f'{light_btn(w)}{save_btn(w)}</div>')
+
+def editorial(w):
+    # 原站 Ur(): title=override||title; intro=note(url match)||guide.lead||override.intro||intro;
+    # action=guide.action(有 guide.url 时)||override.action||guide.action||打开原站
+    ov = editorial_data['overrides'].get(w['id'], {})
+    note = editorial_data['notes'].get(w['id'], {})
+    guide = w.get('guide') or {}
+    intro = (note.get('note') if note.get('url') == w.get('url') else None) \
+        or guide.get('lead') or ov.get('intro') or w['intro']
+    action = (guide.get('action') if guide.get('url') else None) \
+        or ov.get('action') or guide.get('action') or w.get('outboundLabel') or '打开原站'
+    return ov.get('title') or w['title'], intro, action
 
 def work_card(w):
     date = w['addedAt'][5:].replace('-', ' 月 ') + ' 日' if w.get('addedAt') else ''
@@ -168,14 +181,15 @@ def work_card(w):
 </div></li>'''
 
 def feature_card(w, lead=False):
-    return f'''<article class="feature-card{' feature-lead' if lead else ''}">{cover(w)}
+    title, intro, action = editorial(w)
+    return f'''<article class="feature-card{' feature-lead' if lead else ''}" data-work="{w['id']}">{cover(w)}
 <div class="feature-copy">
 <p class="card-topline"><span class="card-kind">{e(w['typeLabel'])}</span>
 <a class="card-creator" href="/explore/creators/{w['creatorId']}/">{e(w['creatorName'])}</a></p>
-<h3><a href="/explore/works/{w['id']}/">{e(w['title'])}</a></h3>
-<p class="card-intro">{e(w['intro'])}</p>
+<h3><a href="/explore/works/{w['id']}/">{e(title)}</a></h3>
+<p class="card-intro">{e(intro)}</p>
 {access_notes(w)}
-{card_actions(w)}
+{card_actions(w, action)}
 </div></article>'''
 
 def blocks_html(blocks, skip_first_h1=True):
@@ -437,28 +451,76 @@ def build_creators():
               page(f'{c["name"]} · 旷野创作者', body, current='/explore/works/', page_id='creator'))
 
 # ---------------- magazine & collections ----------------
+MAG_COVERS = {
+    'weekly-006': ('https://www.wsite.club/explore/assets/work-covers/go-for-launch.jpg', '第一视角的发射台在舷窗外，座舱面板亮起，距离发射还有倒计时。'),
+    'weekly-005': ('https://www.wsite.club/explore/assets/work-covers/saltline.jpg', 'Saltline 试玩画面，雨中的集装箱港口和游戏界面'),
+    'weekly-004': ('https://www.wsite.club/explore/assets/uploads/947ac45ba95428c36b08d937f94bad39ec34bcb6eb9ed83ed8f8eb9034f9ce3d.jpg', 'PlayByFingering 的《小星星》十二孔陶笛指法谱'),
+    'weekly-003': ('https://www.wsite.club/explore/assets/uploads/17b8a26e62066517cae3e79eab8f293af368c119389f8f3cd0fb33b2395f34b1.jpg', '《淮海路上寻镜处》中的上海黄陂南路街景'),
+    'weekly-002': ('https://www.wsite.club/explore/assets/work-covers/maggie-garden.jpg', ''),
+    'weekly-001': ('https://www.wsite.club/explore/assets/discover-deep-sea.jpg', 'The Deep Sea 的白鲸、鱼和深度刻度'),
+}
+
+def mag_summary(m):
+    ps = [b['text'] for b in m['blocks'] if b['tag'] == 'p' and b.get('text')]
+    return ps[1] if len(ps) > 1 else (ps[0] if ps else '')
+
 def build_magazine():
     latest = magazine[-1]
-    cards = ''.join(
-        f'<a class="issue-card" data-issue-card href="/explore/magazine/{m["slug"]}/">'
-        f'<span class="kicker">第 {m["issue"]:03d} 期 · {e(m["date"])}</span>'
-        f'<h3>{e(m["title"])}</h3>'
-        f'<p>{e(next((b["text"] for b in m["blocks"] if b["tag"] == "p" and len(b["text"]) > 12), "")[:80])}</p></a>'
-        for m in reversed(magazine))
+    cover_img = next((b for b in latest['blocks'] if b['tag'] == 'img'), None)
+    contents = ''.join(
+        f'<li><a href="/explore/magazine/{latest["slug"]}/">{e(b["text"])}</a></li>'
+        for b in latest['blocks'] if b['tag'] == 'h2')
+    recent = ''.join(
+        f'<li><a href="/explore/magazine/{m["slug"]}/"><span><small>第 {m["issue"]:03d} 期</small>{e(m["title"])}</span></a></li>'
+        for m in reversed(magazine[-3:-1]))
+    years = sorted({m['date'][:4] for m in magazine}, reverse=True)
+    year_opts = ''.join(f'<option value="{y}">{y} 年</option>' for y in years)
+    shelf = ''
+    for m in reversed(magazine[:-1]):
+        src, alt = MAG_COVERS.get(m['slug'], ('', ''))
+        img = f'<img class="weekly-cover-thumb" src="{e(src)}" alt="{e(alt)}" loading="lazy">' if src else ''
+        shelf += (f'<article class="weekly-shelf-item" data-issue-card data-year="{e(m["date"][:4])}">'
+                  f'<a href="/explore/magazine/{m["slug"]}/" class="mag-cover-link">{img}<h3>{e(m["title"])}</h3></a>'
+                  f'<p>第 {m["issue"]:03d} 期 · {e(m["date"])}</p></article>')
     body = f'''
-<div class="wrap">
-<div class="page-head"><span class="kicker">每周日发刊</span><h1>旷野周刊</h1>
-<p><a class="text-link" href="/explore/magazine/feed.xml">订阅周刊 RSS ↗</a></p></div>
-<div class="side-card" style="margin:20px 0"><span class="kicker">最新一期 · 第 {latest['issue']:03d} 期 · {e(latest['date'])}</span>
-<h3 style="font-size:28px"><a href="/explore/magazine/{latest['slug']}/">{e(latest['title'])}</a></h3>
-<p>{e(next((b['text'] for b in latest['blocks'] if b['tag'] == 'p' and len(b['text']) > 12), '')[:140])}</p>
-<a class="btn" href="/explore/magazine/{latest['slug']}/">读这一期 →</a></div>
-<form class="query-box" data-magazine-form><div class="query-row">
-<label class="field"><input type="search" name="q" placeholder="搜索期号或主题"></label>
-<button class="btn" type="submit">查找</button></div></form>
-<div class="section-line"><h2>全部往期</h2></div>
-<div class="issue-cards">{cards}</div>
-</div>'''
+<section class="weekly-archive wrap">
+<header class="weekly-archive-title">
+<div><p class="weekly-archive-frequency">每周日发刊</p><h1>旷野周刊</h1></div>
+<a class="text-link weekly-archive-feed" href="/explore/magazine/feed.xml">订阅周刊 RSS <span aria-hidden="true">↗</span></a>
+</header>
+<article class="weekly-archive-cover">
+<figure class="weekly-archive-cover-photo">
+<img src="{e(cover_img['src']) if cover_img else ''}" alt="{e(cover_img.get('alt','')) if cover_img else ''}" fetchpriority="high">
+<figcaption>《蒙多大菜刀》B 站实机</figcaption>
+</figure>
+<div class="weekly-archive-cover-copy">
+<p class="weekly-archive-cover-date">第 {latest['issue']:03d} 期 <span aria-hidden="true">·</span> <time datetime="{e(latest['date'].replace('/', '-'))}">{e(latest['date'])}</time></p>
+<h2>{e(latest['title'])}</h2>
+<p class="weekly-archive-cover-summary">{e(mag_summary(latest))}</p>
+<a href="/explore/magazine/{latest['slug']}/" class="weekly-archive-cover-action">读这一期 <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+<div class="weekly-archive-overview">
+<nav class="weekly-archive-contents" aria-label="本期目录">
+<h3>本期目录</h3>
+<ul>{contents}</ul>
+</nav>
+<section class="weekly-archive-recent" aria-label="往期">
+<header><h3>往期</h3><a class="text-link" href="#weekly-archive-list">全部期刊 <span aria-hidden="true">↓</span></a></header>
+<ul>{recent}</ul>
+</section>
+</div>
+<section class="weekly-archive-list" id="weekly-archive-list">
+<h2>全部往期</h2>
+<form class="mag-filters" data-magazine-form>
+<label><span class="sr-only">搜索期号或主题</span><input type="search" name="q" maxlength="160" placeholder="搜索期号、主题…"></label>
+<label><span class="sr-only">年份</span><select name="year"><option value="">全部年份</option>{year_opts}</select></label>
+<button class="btn ghost" type="submit">查找</button>
+</form>
+<div class="mag-issue-grid">{shelf}</div>
+<p class="empty" data-magazine-empty hidden>没有找到这一期，换个关键词试试。</p>
+</section>
+</section>'''
     write('explore/magazine/index.html', page('旷野周刊 · 旷野杂志', body,
           current='/explore/magazine/', page_id='magazine'))
     for i, m in enumerate(magazine):
@@ -519,19 +581,46 @@ def build_collections():
 
 # ---------------- roam / rankings / saved ----------------
 def build_misc():
-    moods = [('','随便逛逛'),('relax','放空两分钟'),('play','玩一小会'),('learn','长点知识'),
-             ('read','读点好文'),('inspire','找点灵感'),('solve','解决小事')]
-    mood_btns = ''.join(f'<button data-mood="{v}" aria-pressed="{str(v == "").lower()}">{t}</button>'
-                        for v, t in moods)
-    body = f'''
-<div class="wrap">
-<div class="page-head" style="text-align:center"><span class="kicker">互联网任意门</span>
-<h1>任意门</h1><p style="margin:0 auto">不知道逛什么？推开一扇门，随机遇见一件作品。</p></div>
-<nav class="sort-tabs" style="justify-content:center">{mood_btns}</nav>
-<div class="roam-card"><div data-roam></div>
-<p style="text-align:center;margin-top:22px"><button class="btn" data-roam-again>再换一扇门 ↻</button></p></div>
-</div>'''
-    write('explore/roam/index.html', page('互联网任意门 · 旷野', body, page_id='roam'))
+    portal = """<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>互联网任意门 · 旷野</title>
+<meta name="description" content="点一下，去一个你平时不会遇到的独立网站。">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var t=localStorage.getItem('siteclub:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body data-page="roam">
+<main class="portal-page" data-portal data-mode="random">
+<canvas class="portal-field" aria-hidden="true"></canvas>
+<a href="/" class="portal-brand" aria-label="返回旷野首页"><b>旷野</b><span>Wilderness</span><small>首页 ↗</small></a>
+<div class="portal-heading"><h1 class="portal-title">互联网任意门</h1>
+<nav class="roam-mode-links" aria-label="切换漫游模式">
+<a href="/explore/roam/" aria-current="page">随机漫游</a>
+<a href="/explore/roam/?mood=relax">心情漫游</a></nav></div>
+<div class="portal-center"><button type="button" class="portal-orb" data-open-door>
+<span class="portal-orb-label"><span class="portal-arrow" aria-hidden="true">↗</span><span>打开任意门</span></span></button></div>
+<div class="portal-bottom">
+<fieldset class="portal-moods" data-portal-moods hidden>
+<legend>选个心情</legend>
+<label><input type="radio" name="mood" value="relax" checked>放空</label>
+<label><input type="radio" name="mood" value="play">玩一会</label>
+<label><input type="radio" name="mood" value="learn">长知识</label>
+<label><input type="radio" name="mood" value="read">读好文</label>
+<label><input type="radio" name="mood" value="inspire">找灵感</label>
+<label><input type="radio" name="mood" value="solve">解决小事</label>
+</fieldset>
+<p class="portal-status" data-portal-status role="status">国内直连 · 手机可用 · 无需登录</p>
+<noscript>启用 JavaScript 后可以打开任意门。</noscript>
+<p class="roam-extension-link"><a href="/explore/roam/extension/">Chrome 扩展试用版</a></p>
+</div></main>
+<script src="/assets/app.js" defer></script>
+</body></html>"""
+    write('explore/roam/index.html', portal)
+    write('explore/roam/extension/index.html', page('Chrome 扩展试用版 · 互联网任意门',
+          '<div class="wrap"><div class="page-head"><span class="kicker">互联网任意门</span>'
+          '<h1>Chrome 扩展试用版</h1><p>扩展还在试用阶段，暂时没有公开下载。'
+          '先在网页版<a class="text-link" href="/explore/roam/">打开任意门</a>逛逛吧。</p></div></div>',
+          page_id='roam-extension'))
 
     def rank_rows(ids):
         rows = []

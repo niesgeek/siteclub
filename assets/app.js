@@ -102,7 +102,11 @@
   var shuffleBtn = $('[data-shuffle]');
   if (shuffleBtn) {
     shuffleBtn.addEventListener('click', function () {
-      fetch('/data/works.json').then(function (r) { return r.json(); }).then(function (works) {
+      Promise.all([
+        fetch('/data/works.json').then(function (r) { return r.json(); }),
+        fetch('/data/editorial.json').then(function (r) { return r.json(); }).catch(function () { return editorialData; })
+      ]).then(function (res) {
+        var works = res[0]; editorialData = res[1];
         var pool = works.filter(function (w) { return w.cover; }).sort(function () { return Math.random() - 0.5; }).slice(0, 3);
         var box = $('[data-showcase]');
         if (!box) return;
@@ -120,14 +124,24 @@
     return w.cover ? '<img src="' + esc(w.cover) + '" alt="' + esc(w.coverAlt || w.title) + '" loading="lazy">'
       : '<span class="cover-fallback">✦</span>';
   }
+  var editorialData = { notes: {}, overrides: {} };
+  function editorialOf(w) {
+    var ov = editorialData.overrides[w.id] || {}, note = editorialData.notes[w.id] || {}, g = w.guide || {};
+    return {
+      title: ov.title || w.title,
+      intro: (note.url === w.url ? note.note : null) || g.lead || ov.intro || w.intro,
+      action: (g.url ? g.action : null) || ov.action || g.action || w.outboundLabel || '打开原站'
+    };
+  }
   function featureCard(w, lead) {
-    return '<article class="feature-card' + (lead ? ' feature-lead' : '') + '">' +
+    var ed = editorialOf(w);
+    return '<article class="feature-card' + (lead ? ' feature-lead' : '') + '" data-work="' + w.id + '">' +
       '<a class="cover" href="/explore/works/' + w.id + '/">' + coverHTML(w) + '</a>' +
       '<div class="feature-copy"><p class="card-topline"><span class="card-kind">' + esc(w.typeLabel) + '</span>' +
       '<a class="card-creator" href="/explore/creators/' + w.creatorId + '/">' + esc(w.creatorName) + '</a></p>' +
-      '<h3><a href="/explore/works/' + w.id + '/">' + esc(w.title) + '</a></h3>' +
-      '<p class="card-intro">' + esc(w.intro) + '</p>' + accessNotes(w) +
-      '<div class="card-actions"><a class="outbound" href="' + esc(w.url) + '" target="_blank" rel="noopener noreferrer">' + esc(w.outboundLabel || '打开原站') + ' ↗</a>' +
+      '<h3><a href="/explore/works/' + w.id + '/">' + esc(ed.title) + '</a></h3>' +
+      '<p class="card-intro">' + esc(ed.intro) + '</p>' + accessNotes(w) +
+      '<div class="card-actions"><a class="outbound" href="' + esc(w.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ed.action) + ' ↗</a>' +
       lightBtn(w) + saveBtn(w) + '</div></div></article>';
   }
   function lightBtn(w) {
@@ -268,26 +282,97 @@
     }
   }
 
-  /* ---------- roam ---------- */
+  /* ---------- roam portal (独立页, 按原站结构) ---------- */
   if (document.body.dataset.page === 'roam') {
-    var roamWorks = [], mood = '';
-    fetch('/data/works.json').then(function (r) { return r.json(); }).then(function (works) { roamWorks = works; pick(); });
-    function pick() {
-      var pool = roamWorks.filter(function (w) { return !mood || (w.moods || []).indexOf(mood) >= 0; });
-      var w = pool[Math.floor(Math.random() * pool.length)];
-      if (!w) return;
-      $('[data-roam]').innerHTML = featureCard(w, true);
-      paintButtons($('[data-roam]'));
+    var portal = $('[data-portal]'), orb = $('[data-open-door]'),
+        status = $('[data-portal-status]'), moodsBox = $('[data-portal-moods]');
+    var params = new URLSearchParams(location.search);
+    var moodMode = params.has('mood');
+    if (moodMode && moodsBox) {
+      moodsBox.hidden = false;
+      var cur = params.get('mood') || 'relax';
+      $$('input[name="mood"]', moodsBox).forEach(function (r) { r.checked = r.value === cur; });
+      $$('.roam-mode-links a').forEach(function (a) { a.removeAttribute('aria-current'); });
+      var moodLink = $('.roam-mode-links a[href*="mood"]');
+      if (moodLink) moodLink.setAttribute('aria-current', 'page');
+      status.textContent = '选个心情，再打开任意门';
     }
-    $$('[data-mood]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        mood = b.dataset.mood;
-        $$('[data-mood]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        pick();
+    var roamWorks = [];
+    fetch('/data/works.json').then(function (r) { return r.json(); }).then(function (works) {
+      roamWorks = works.filter(function (w) {
+        return w.access && w.access.network && w.access.network.state === 'yes' &&
+               w.access.mobile && w.access.mobile.state === 'yes' &&
+               w.access.login && w.access.login.state === 'yes';
       });
     });
-    var again = $('[data-roam-again]');
-    if (again) again.addEventListener('click', pick);
+    /* particle vortex around orb (铜/蓝双色, 点击时加速汇聚) */
+    var canvas = $('.portal-field'), pctx = canvas && canvas.getContext('2d');
+    var crossing = 0, raf = 0;
+    function drawPortal(t) {
+      if (!pctx) return;
+      var r = portal.getBoundingClientRect(), o = orb.getBoundingClientRect();
+      var dpr = Math.min(1.7, window.devicePixelRatio || 1);
+      if (canvas.width !== Math.round(r.width * dpr)) {
+        canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+      }
+      pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pctx.clearRect(0, 0, r.width, r.height);
+      var cx = o.left - r.left + o.width / 2, cy = o.top - r.top + o.height / 2;
+      var radius = Math.min(o.width, o.height) / 2;
+      for (var ring = 0; ring < 9; ring++) {
+        var rr = radius * (1.13 + ring * 0.118) * (1 - 0.65 * Math.pow(crossing, 1.6));
+        pctx.strokeStyle = ring % 3 === 1 ? '#82c0df' : '#f09b69';
+        pctx.lineWidth = ring < 3 ? 1.2 : 0.65;
+        pctx.globalAlpha = (0.39 - ring * 0.028) * (1 - crossing * 0.6);
+        pctx.beginPath();
+        pctx.ellipse(cx, cy, rr * 1.15, rr * 0.84, ring * -0.2 + crossing * 3 + t * 0.00004 * (ring + 1),
+                     ring * 0.61, ring * 0.61 + 2.32);
+        pctx.stroke();
+      }
+      for (var i = 0; i < 160; i++) {
+        var seed = Math.sin((i + 1) * 78.233) * 43758.5453;
+        var frac = seed - Math.floor(seed);
+        var angle = (i * 2.399963 + frac * 0.9) % 6.283 + t * 0.00012 * (1 + crossing * 6);
+        var dist = 0.77 + Math.pow(frac, 1.65) * 3.4;
+        var d = dist * radius * (1 + Math.sin(Math.PI * crossing) * 0.21 - 0.965 * Math.pow(crossing, 1.65));
+        var a2 = angle + dist * 0.31 + crossing * (4.6 + 2 / dist);
+        var x = cx + Math.cos(a2) * d * 1.13, y = cy + Math.sin(a2) * d * 0.83;
+        pctx.fillStyle = i % 10 < 7 ? '#f09b69' : '#82c0df';
+        pctx.globalAlpha = (0.16 + Math.pow(frac, 2) * 0.82) *
+          (crossing ? Math.sin(Math.PI * crossing) * 0.73 + 0.22 : 0.66);
+        pctx.beginPath(); pctx.arc(x, y, 0.44 + frac * 1.42, 0, 6.29); pctx.fill();
+      }
+      pctx.globalAlpha = 1;
+    }
+    (function loop(t) { drawPortal(t || 0); raf = requestAnimationFrame(loop); })(0);
+    var recent = LS.get('roamRecent', []);
+    if (orb) orb.addEventListener('click', function () {
+      var mood = '';
+      if (moodMode && moodsBox) {
+        var checked = $('input[name="mood"]:checked', moodsBox);
+        mood = checked ? checked.value : '';
+      }
+      var pool = roamWorks.filter(function (w) {
+        return (!mood || (w.moods || []).indexOf(mood) >= 0) && recent.indexOf(w.id) < 0;
+      });
+      if (!pool.length) pool = roamWorks;
+      var w = pool[Math.floor(Math.random() * pool.length)];
+      if (!w) { status.textContent = '暂时没有可以前往的作品。'; return; }
+      orb.disabled = true;
+      portal.setAttribute('aria-busy', 'true');
+      status.textContent = '';
+      var start = performance.now(), dur = 930;
+      (function step(now) {
+        crossing = Math.min(1, (now - start) / dur);
+        if (crossing < 1) requestAnimationFrame(step);
+        else {
+          recent = [w.id].concat(recent.filter(function (id) { return id !== w.id; })).slice(0, 24);
+          LS.set('roamRecent', recent);
+          status.textContent = '正在打开作品…';
+          location.assign('/explore/works/' + w.id + '/');
+        }
+      })(start);
+    });
   }
 
   /* ---------- saved ---------- */
@@ -307,13 +392,24 @@
   /* ---------- magazine search ---------- */
   if (document.body.dataset.page === 'magazine') {
     var mForm = $('[data-magazine-form]');
-    if (mForm) mForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var q = field(mForm, 'q').value.trim().toLowerCase();
-      $$('[data-issue-card]').forEach(function (card) {
-        card.style.display = !q || card.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
-      });
-    });
+    if (mForm) {
+      var applyMag = function () {
+        var q = field(mForm, 'q').value.trim().toLowerCase();
+        var year = field(mForm, 'year').value;
+        var shown = 0;
+        $$('[data-issue-card]').forEach(function (card) {
+          var ok = (!q || card.textContent.toLowerCase().indexOf(q) >= 0) &&
+                   (!year || card.dataset.year === year);
+          card.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        var empty = $('[data-magazine-empty]');
+        if (empty) empty.hidden = shown > 0;
+      };
+      mForm.addEventListener('submit', function (e) { e.preventDefault(); applyMag(); });
+      field(mForm, 'q').addEventListener('input', applyMag);
+      field(mForm, 'year').addEventListener('change', applyMag);
+    }
   }
 
   /* ---------- rankings tabs ---------- */

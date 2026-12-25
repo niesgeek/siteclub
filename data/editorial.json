@@ -1,0 +1,164 @@
+{
+ "notes": {
+  "tilt-labyrinth": {
+   "url": "https://blog.silencestar.com/posts/tilt-labyrinth/play/",
+   "note": "轻轻倾斜木盘，让钢珠绕开圆洞，滚进终点的铜环。"
+  },
+  "origami-helper": {
+   "url": "https://origamihelper.com/app/?lang=zh-Hans",
+   "note": "选一只企鹅，跟着立体纸样一步步折，碰到看不清的折痕就转到另一面。"
+  },
+  "mia-croissant": {
+   "url": "https://miaai-lab.github.io/Claude-Fable-5.2-HTML-Files/003-anatomy-of-a-croissant.html",
+   "note": "从面团的三次折叠翻到出炉的截面，点开层次，找找黄油夹在哪里。"
+  },
+  "mechanical-watch": {
+   "url": "https://ciechanow.ski/mechanical-watch/",
+   "note": "转动立体表芯，顺着发条和齿轮，一路找到让秒针有节奏跳动的机构。"
+  },
+  "discover-discovery-104": {
+   "url": "https://pwsz.com/",
+   "note": "跟着苏州博主扶苏去看一场本地射箭联赛，再翻翻他记下的饮食和生活琐事。"
+  },
+  "bridgelight": {
+   "url": "https://www.bridgelight.pet/",
+   "note": "走进柴犬麻糬的样板花园，在石径旁给它点一盏蜡烛。"
+  },
+  "ciechanowski-moon": {
+   "url": "https://ciechanow.ski/moon/",
+   "note": "拖动日期，看光线怎样扫过月面的环形山，再换个位置看看天上的月亮。"
+  },
+  "chalk-cage": {
+   "url": "https://www.bilibili.com/toy/chalkcage/index.html",
+   "note": "趁小豆滚远时划一刀，看看能把它脚下的地板切到多小。"
+  },
+  "discover-station-cat-149": {
+   "url": "https://wwwstationcat.org/",
+   "note": "从一首原创歌逛到《打工养猫日记》，看看同一位作者怎样写音乐、做游戏。"
+  },
+  "red-blob-a-star": {
+   "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+   "note": "在方格地图上拖动终点，看算法试过哪些格子，最后沿哪条路绕过障碍。"
+  },
+  "jinghu-1462": {
+   "url": "https://www.bilibili.com/toy/train1462/index.html",
+   "note": "从上海站发车，直道按住加速，进弯前松手，看看这趟列车能开到哪一站。"
+  },
+  "discover-color-palette-hub-53": {
+   "url": "https://colorpalettehub.com/",
+   "note": "挑一组喜欢的配色，拿走色值，也能试试从自己的照片里提取一组颜色。"
+  },
+  "shlok-photos": {
+   "url": "https://www.shloked.com/photos",
+   "note": "从照片墙挑一张放大，沿着画面里的河流和山脊看作者怎样取景。"
+  },
+  "discover-discovery-96": {
+   "url": "https://fxpai.com/",
+   "note": "点进九寨沟的游学照片，再翻翻作者从飞机舷窗拍下的风景。"
+  },
+  "riemann-hands-on-course": {
+   "url": "https://riemann.zondark.com/course",
+   "note": "拧动旋钮，让一串箭头的终点回到起点，亲手找出一个零点。"
+  },
+  "discover-neatcompress-12": {
+   "url": "https://yasuo.app/",
+   "note": "拖动原图和压缩图的对比线，看清缩小文件后还留住了多少细节。"
+  },
+  "haowan-lab": {
+   "url": "https://lab.wsite.club/",
+   "note": "从创意实验走进粒子光场，换一种形态，看光点沿新的轨迹流动。"
+  },
+  "yuniwish": {
+   "url": "https://yuniwish.com/zh-cn/h5-cake-letter.html",
+   "note": "用手指转一转生日蛋糕，点按钮吹灭蜡烛，再亲手拆开折起的生日信。"
+  },
+  "thiscute-world": {
+   "url": "https://thiscute.world/",
+   "note": "在「技术」和「生活」之间逛，从一场开发者大会读到作者写给自己的年终回顾。"
+  },
+  "v8-four-stroke": {
+   "url": "https://andreysuperiorgit.github.io/v8/",
+   "note": "把发动机切成剖面，调慢转速，看活塞和气门怎样配合。"
+  },
+  "discover-linc-wang-147": {
+   "url": "https://linc.wang/",
+   "note": "从室内空间和材料的照片，逛到这位设计师亲手做的订阅比价工具。"
+  },
+  "bili-nudge-zoo": {
+   "url": "https://www.bilibili.com/toy/NudgeZoo/index.html",
+   "note": "沿着方格挪开形状各异的小动物，给堵在里面的那一只让出路。"
+  },
+  "discover-discovery-118": {
+   "url": "https://z.arlmy.me/",
+   "note": "翻一页成都日记，再从作者按年整理的书影音清单里捡一本书或一部电影。"
+  },
+  "where-is-everybody": {
+   "url": "https://where-is-everybody-fermi.netlify.app/",
+   "note": "改动关于外星文明的假设，看看同一套证据怎样推向不同的结论。"
+  },
+  "discover-online-tone-generator-3": {
+   "url": "https://online-tone-generator.org/",
+   "note": "把频率定在 440 Hz，再切换正弦波和方波，听同一个音高有什么不同。"
+  },
+  "reorx-forge": {
+   "url": "https://reorx.com/",
+   "note": "读一篇作者造小工具的手记，从文章追到他做的浏览器扩展。"
+  },
+  "discover-discovery-120": {
+   "url": "https://synyan.cn/",
+   "note": "循着作者的足迹逛霞客故居、看上海博物馆展览，把自己的下一站记下来。"
+  }
+ },
+ "overrides": {
+  "deep-sea": {
+   "title": "从海面一路下潜",
+   "intro": "往下滚，跟着深度刻度看白鲸、鮟鱇鱼和海底的其他生物。",
+   "action": "开始下潜"
+  },
+  "sandspiel": {
+   "title": "往画布里倒一撮沙",
+   "intro": "选沙、水或火，在画布里画。它们会流动、堆积，也会互相影响。",
+   "action": "玩沙盒"
+  },
+  "excalidraw": {
+   "title": "画一张手绘流程图",
+   "intro": "拖几个框，再接上箭头。画流程或记灵感，用浏览器就能开始。",
+   "action": "打开白板"
+  },
+  "saltline": {
+   "title": "集装箱港口里的 3D 射击",
+   "intro": "在集装箱、仓库和码头间穿行，完成一场短小的单人撤离任务。",
+   "action": "玩 Saltline"
+  },
+  "what-the-water-keeps": {
+   "title": "提一盏灯，划进八个梦境",
+   "intro": "坐在小船上划桨转向，沿着灯火穿过八个水域。也可以让水流带你走。",
+   "action": "上船"
+  },
+  "papertrails": {
+   "title": "走进一本立体纸书",
+   "intro": "沿小路往前走，纸树、房子和山坡会在你身边折起来。",
+   "action": "去纸村散步"
+  },
+  "little-prince-among-the-stars": {
+   "title": "从 B-612 出发",
+   "intro": "去看小王子的玫瑰和火山，再亲自走进旅途中的其他星球。",
+   "action": "开始星辰之旅"
+  },
+  "mechanical-watch": {
+   "title": "拆开一块机械表",
+   "intro": "拖动滑块，看发条怎样蓄力，齿轮和擒纵器怎样让秒针一格格前进。",
+   "action": "动手拆表"
+  },
+  "mia-croissant": {
+   "title": "掰开一只可颂",
+   "intro": "亲手掰下一角，看看层层黄油和面团怎样烤出酥皮与蜂窝。",
+   "action": "掰开看看"
+  },
+  "tilt-labyrinth": {
+   "title": "倾斜木盘，把钢珠送进铜环",
+   "intro": "按住拖动，慢慢倾斜整块木盘。让钢珠绕开一路上的洞，滚进铜环。",
+   "action": "试一局木盘迷宫"
+  }
+ }
+}
