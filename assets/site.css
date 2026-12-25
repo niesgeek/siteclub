@@ -389,3 +389,4 @@ html[data-theme="dark"] .appearance-toggle{background:rgba(255,255,255,.08)}
 .roam-entry:hover svg{transform:rotate(28deg)}
 @media (max-width:900px){.field-discover{max-width:min(620px,88%)}body[data-page="home"] .hero{padding-top:177px}}
 @media (max-width:620px){.field-discover{flex-direction:column;max-width:none}.roam-entry{align-self:flex-start}body[data-page="home"] .hero{padding-top:143px}}
+.masthead-inner{width:min(1224px,calc(100% - 48px));margin-inline:auto;padding:0}
