@@ -23,6 +23,8 @@ collections = load('collections.json')
 pages = load('pages.json')
 meta = load('meta.json')
 editorial_data = load('editorial.json')
+work_guides = load('work-guides.json')
+creator_details = load('creator-details.json')
 by_id = {w['id']: w for w in works}
 creator_by_id = {c['id']: c for c in creators}
 TYPES = [('personal', '个人主页'), ('blog', '博客与文字'), ('game', '网页小游戏'),
@@ -365,12 +367,11 @@ def build_work_details():
         creator = creator_by_id.get(w['creatorId'], {})
         related = [x for x in works if x['id'] != w['id'] and
                    (x['creatorId'] == w['creatorId'] or x['type'] == w['type'])][:3]
-        guide = w.get('guide') or {}
         guide_html = ''
-        if guide.get('lead'):
-            guide_html = (f'<div class="guide-box"><b>可以这样试</b><p>{e(guide["lead"])}</p>'
-                          f'<a class="btn" href="{e(w["url"])}" target="_blank" rel="noopener noreferrer">'
-                          f'{e(guide.get("action") or w.get("outboundLabel") or "打开原站")} ↗</a></div>')
+        for sec in work_guides.get(w['id'], []):
+            paras = ''.join(f'<p>{e(t)}</p>' for t in sec['paras'])
+            items = ('<ul>' + ''.join(f'<li>{e(t)}</li>' for t in sec['items']) + '</ul>') if sec['items'] else ''
+            guide_html += f'<section class="wd-guide"><h2>{e(sec["title"])}</h2>{paras}{items}</section>'
         lang = {'zh': '中文', 'en': '英文', 'ja': '日文', 'pt': '葡萄牙文', 'multi': '多语言'}.get(w.get('language'), w.get('language', ''))
         cover_html = (f'<img src="{e(w["cover"])}" alt="{e(w["coverAlt"] or w["title"])}">'
                       if w.get('cover') else '<span class="cover-fallback" style="aspect-ratio:16/9">✦</span>')
@@ -441,14 +442,41 @@ def build_creators():
           current='/explore/works/', page_id='creators'))
     for c in creators:
         cworks = [by_id[i] for i in c['workIds'] if i in by_id]
-        url_html = (f'<p>主页：<a class="text-link" href="{e(c["url"])}" target="_blank" '
-                    f'rel="noopener noreferrer">{e(c["url"])}</a></p>') if c.get('url') else ''
+        d = creator_details.get(c['id'], {})
+        feat_ids = [i for i in d.get('featured', []) if i in by_id]
+        feat = [by_id[i] for i in feat_ids]
+        rest = [w for w in cworks if w['id'] not in feat_ids]
+        def creator_card(w):
+            return work_card(w).replace('</li>',
+                f'<p class="guide-link"><a class="text-link" href="/explore/works/{w["id"]}/">查看导览</a></p></li>')
+        badges = ''
+        if d.get('badge'):
+            badges += f'<p class="creator-badge">{e(d["badge"])}</p>'
+        if d.get('claim'):
+            badges += f'<span class="claim-badge">{e(d["claim"])}</span>'
+        bio_html = f'<p class="creator-bio">{e(d["bio"])}</p>' if d.get('bio') else ''
+        url_html = (f'<p><a class="btn ghost" href="{e(c["url"])}" target="_blank" '
+                    f'rel="noopener noreferrer">访问作者原站 ↗</a></p>') if c.get('url') else ''
+        groups = ''
+        if feat:
+            groups += (f'<section class="block"><div class="section-line"><h2>从这两件开始</h2>'
+                       f'<span>收录 {len(cworks)} 件</span></div>'
+                       f'<ul class="work-grid">{"".join(creator_card(w) for w in feat)}</ul></section>')
+        if rest:
+            title = '其他收录' if feat else '收录作品'
+            groups += (f'<section class="block"><div class="section-line"><h2>{title}</h2></div>'
+                       f'<ul class="work-grid">{"".join(creator_card(w) for w in rest)}</ul></section>')
+        source_html = ''
+        if d.get('source'):
+            source_html = (f'<div class="creator-source"><h2>资料来源与纠错</h2><p>{e(d["source"])}</p>'
+                           f'<p><a class="text-link" href="/explore/feedback/?kind=creator">提交资料纠错</a></p></div>')
         body = f'''
 <div class="wrap">
 <nav class="breadcrumb"><a href="/">发现</a> / <a href="/explore/creators/">创作者</a> / {e(c['name'])}</nav>
-<div class="page-head"><div class="avatar">{e(c['name'].lstrip('@')[:1].upper())}</div>
-<h1>{e(c['name'])}</h1>{url_html}<p>{len(cworks)} 件作品收录在旷野</p></div>
-<section class="block"><ul class="work-grid">{''.join(work_card(w) for w in cworks)}</ul></section>
+<div class="page-head creator-head">{badges}
+<div class="avatar">{e(c['name'].lstrip('@')[:1].upper())}</div>
+<h1>{e(c['name'])}</h1>{bio_html}{url_html}<p>{len(cworks)} 件作品收录在旷野</p></div>
+{groups}{source_html}
 </div>'''
         write(f'explore/creators/{c["id"]}/index.html',
               page(f'{c["name"]} · 旷野创作者', body, current='/explore/works/', page_id='creator'))

@@ -1,0 +1,1898 @@
+{
+ "haowan": {
+  "badge": "本站关联创作者",
+  "claim": "身份已核验",
+  "bio": "好玩实验室是本站建设者的个人创作空间，已公开的内容包括川麻计分工具与光场互动实验。",
+  "featured": [
+   "mundo-cleaver",
+   "shandong-paijiu"
+  ],
+  "source": "资料已通过人工认领流程。"
+ },
+ "guizang": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "歸藏发布 AI 工具和交互项目，在公开仓库展示过《雾锁山门》的浏览器游戏制作过程。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "nicky": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "把信任和因果循环做成可以动手试的网页。",
+  "featured": [
+   "trust",
+   "loopy"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "neal": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "沿着深度下潜看生物，或写一个越改越难的密码。",
+  "featured": [
+   "deep-sea",
+   "password-game"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "josh": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "撰写前端教程，将互动演示和解释组织成自己的教学网站。",
+  "featured": [
+   "josh-css-grid",
+   "shadow-palette-generator"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "bartosz": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "在个人博客里用可操作的图解，拆开日常事物背后的机制。",
+  "featured": [
+   "ciechanowski-gps",
+   "internal-combustion-engine"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "maggie": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "用视觉文章与持续生长的笔记，探索设计、编程与人类学。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "amit": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "通过 Red Blob Games 制作游戏开发和算法的互动解释。",
+  "featured": [
+   "red-blob-a-star",
+   "red-blob-hexagons"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "anthony": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "个人站记录开源项目、文章和生成艺术；不以雇主身份定义个人作品。",
+  "featured": [
+   "icones",
+   "100-days"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "zhangxinxu": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "个人博客围绕 CSS、HTML 与前端实践，积累长线技术写作。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "max": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "给沙、水和小生物一套规则，看它们自己长成什么样。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "derek": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "个人网站收集文章、书籍笔记和持续的生活观察。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bruno": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "在个人作品网站里探索三维场景与网页交互的可能。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ruanyifeng": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "在网络日志里持续整理技术、阅读与互联网发现。",
+  "featured": [
+   "ruanyifeng-es6",
+   "ruanyifeng-typescript"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "ken": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "通过个人博客记录计算机历史与硬件逆向分析。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "pavel": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "以 WebGL 流体模拟项目探索实时图形与交互。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "linus": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "在个人主页和文章中探索软件、工具与知识表达。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ruth-tim": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "以教程和播客分享生成艺术的思路与创作方式。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "reorx": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "以个人网站连接技术笔记、生活观察与自己的项目。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "martin": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "制作创意编程和代码高尔夫实验，tixy.land 是其中之一。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "pat": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "patorjk.com 的作者，在个人站里分享工具、编程和项目。",
+  "featured": [
+   "patrick-layout-analyzer",
+   "patorjk"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "thiscute": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "This Cute World 是一个中文个人站点，把技术文章、阅读记录和生活观察放在同一个可以慢慢浏览的空间里。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "excalidraw-team": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "由独立发起的开源项目与协作者持续维护，提供在线绘图体验。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "patatap-team": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "共同创作 Patatap，把输入动作变成动画与声音。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "jfsay": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "静风说是一处中文个人博客，内容在生活、读书和电影之间展开，保留作者自己的节奏。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "tim": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "制作网络玩具、交互实验，也做让人专注的小工具。",
+  "featured": [
+   "cellular-sequencer",
+   "musical-spirograph"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "resona": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Resona.top 是一个中文个人网站，连接日常记录、文字与个人入口。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "cyrusyip": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "叶寻的博客以中文记录技术、工具和个人思考，保留着一个独立站点应有的慢节奏。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "zhujianlin": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "织梦岁月是老朱的个人网站，写日常、网站和生活中的小发现。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-mymickey": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-pandaupup": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [
+   "discover-btd6-paragon-calculator-21",
+   "discover-fps-tester-2"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "yihui": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "谢益辉的个人网站汇集数据科学、统计编程和可复现研究相关的文章与项目。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "soulteary": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "苏洋博客记录软件工程、云原生和开发实践，也保留个人项目与观察。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "tonybai": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Tony Bai 的个人博客围绕 Go、软件工程和开发实践持续写作，内容适合按主题检索。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "changhai": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "卢昌海的个人主页长期整理物理、科学和思想方面的文章，适合沿着专题慢慢阅读。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-lukuime": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-huangy7": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-zerx-lab": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-yisonlee888": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-nekocode": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-ddter": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-surfacex-dev": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-klinkmannistref-blip": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-zhugezifang": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-light": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-kbmjj123": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-yuhoayu-arch": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-the-beating-light-of-the-nail": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [
+   "discover-discovery-27",
+   "discover-discovery-18"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-whs-codeking": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-wizcy": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-leungwensen": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-littlepig-zzf": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-gtoxlili": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-jcaiagent7143-ui": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-develolin": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-hanshuaikang": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-firegomove": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-linrn5566": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-billpwchan": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-lcy362": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-tura-ai": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-overseax": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-iamouyang21": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-socai-io": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-timwood0x10": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-finderchangchang": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-xqliu": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-vinsonguo": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-jankarong": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-tans": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-vampirewy": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-harlonwang": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-dexterdeng": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-zhongkaifu": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-health-525": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-zjzno1": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-chihoozeng": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-wxzhongwang": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-yuning": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-evertrain": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-howardz27": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-emptykid": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-alvyvv": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-mikewaynecn-cell": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-mutx163": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-icloudza": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-albert-weasker": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-horace": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-e6-88-91-e6-98-af-e6-ac-a7-e9-98-b3": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-udan520": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-damon986": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-blowxian": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-weidacn": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-chuweixuan2-afk": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-alice51849": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-zizhu-ai": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-dayphosphor": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-poiybro": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-angkernel": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-vadaski": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-kevinkaul": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-easymap-gis": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-onedayxyy-cn": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-fxpai-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-blag-dsstudio-tech": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-huluohu-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-dqzboy-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-amubk-cn": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-mobaijun-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-aboringblog-life": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-xwsir-cn": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-minirizhi-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-usj-cc": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-hxy-cc": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-mobius-blog": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-pwsz-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-xiangshitan-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-tony-bro-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-siwei-li": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-xinzhai-work": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-chegva-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-ezo-biz": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-blog-truimo-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-yyhy-me": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-suibian8-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-z-arlmy-me": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-domon-cn": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-hhju-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-fuzhoupyy-work": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-me-xu19-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-anandalue-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-isming-me": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-4311346-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-wangjiezhe-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-synyan-cn": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-hin-cool": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-mydes-top": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-niepan-org": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-qingliezhiquan-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-blog-veitzn-top": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-taokeqing-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-pgoj-top": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-grbj-cn": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-erui-org": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-zairun-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-cosmo-polite-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-xchere-xyz": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-nalanyinyun-work": {
+  "badge": "",
+  "claim": "身份已核验",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "资料已通过人工认领流程。"
+ },
+ "fb-thsink-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-eqishare-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-cmxz-top": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-mike-lam-mc9world-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fb-bjxihi-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "持续维护个人网站，在十年之约名录中公开记录。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-edison-edison-zwteam-pages-dev": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-kim-kim-ai-workshop-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-mooninai-mooninai-top": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-su-su-uni-cc": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-jack-jack0813y-github-io": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-coucouya-coucouya-com": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-linc-wang-linc-wang": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-jasper-wei-jasper-wei-vast-beech-4429-chatgpt-site": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "xikhar": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Shikhar 在 GitHub 发布了 Papertrails 和纸艺风格的网页制作工具。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "kevin-t-ngo": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Kevin Ngo 在公开账号分享可在浏览器游玩的三维实验。What the Water Keeps 是他的划船作品。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "felix-rieseberg": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Felix Rieseberg 维护 Electron，也在个人网站分享开源项目和交互实验。Saltline 是他公开的浏览器游戏实验。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-vinxu": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ci-beihai10078": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "site-station-cat-wwwstationcat-org": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "来自一人一站目录的个人网站作者，公开资料以原站为准。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "thomas-ricouard": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Thomas Ricouard 以 Dimillian 的名字分享开源软件，也在 OpenAI 的展示页发布了 Paris Atlas。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ethan-mollick": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Ethan Mollick 在 One Useful Thing 记录人工智能实验，并把 Portals 的代码和可访问场景公开。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "sac-beflame": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Sac 创作了《小王子：星辰之旅》，并在 B 站和 X 分享作品画面及其 AI 辅助制作流程。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "shlok-khemani": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Shlok Khemani 在个人网站分享用模型制作网页的过程，并公开了 Ode to Yosemite 的源码与地图数据说明。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-shrit1401": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "hayashimon": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "ハヤシモン在公开账号分享个人开发实验。墨流し把水面晕墨做成了可即时操作的网页。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable---morse": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-zrymiller": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-ebbyamir": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-aashish-tiwari-": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-nan-in-space": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-petergostev": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-karmedge": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-viktorkav": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-nkondo-funtech": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-jamesmbickerton": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-zondarkai": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "jameson-hodge": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Jameson Hodge 发布了开源声道模拟器 CHIMERA，并公开分享相关的实时语音和音乐实验。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-shiraeis": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-prasenx": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-fabianstelzer": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-dafeifish": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-thebuggeddev": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-aprilzz423": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-cyril-remacle": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-williamzhu3541": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-apekshik": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-martinabuilds": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-andreysuperior": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-jev-chat": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-xian0063": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-hashemghaili": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-crtvteknologist": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-ryansael": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-ryoma-nakajima": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-positronx-": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-fusheng-0306": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-emollick": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-clockendbader": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-augustcastilio": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-goncalo-canhoto": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-acoramaa": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-slimer48484": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-aianddesign": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-noclipepe": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-mylifcc": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-hideki-climax": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-dilumsanjaya": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-argofowl": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-coderrw11326": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-asumacodes": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-tmeister": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-blendibyl": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-chetaslua": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-miaai-lab": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [
+   "mia-suminagashi",
+   "mia-croissant"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-anshu4321": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-handsher-ngu": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-2301363": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-loktar00": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-52034298": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "在 B 站 Toy 做了一张能开窗口、玩扫雷的怀旧电脑桌面。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-77365669": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [
+   "bili-stretchy-cats",
+   "bili-nudge-zoo"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-3546643970394740": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-350042217": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-111714204": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-506856077": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-3546821664180423": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "maker-yuniwish": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "YuniWish 以中文名「予你祝福」发布生日和节日样例，用 3D 蛋糕、折叠信纸和粒子动画给网页贺卡加入互动。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-131682633": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "maker-hyundo-jung": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "HyunDo Jung 独立开发 Bridgelight，把宠物纪念做成可以散步、点烛和留信的 3D 网页。他在作品发布页记录了独自借助 AI 完成开发的过程。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-3546956494276853": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "maker-shimejis-org": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Shimejis.org 维护独立的 Shimeji 动画角色库，并以项目名发布浏览器扩展 Shimejis Reading Pets。角色页展示可预览的动作、下载版本和校验值。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "jerry-fan-jsonl": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Jerry Fan 是 jsonl.co 关于页署名的独立开发者。他为在浏览器里查看和检查逐行 JSON 文件做了这套工具。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-488488115": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "maker-null-apps": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "零集以项目名发布阅读、影音及网络类 Android 应用。它把应用介绍、系统要求、发布版本和隐私说明集中在同一处，浏览时可按类别筛选。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "phodal": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Phodal 看完越剧《苏东坡》，想算算苏轼一生走了多远。他把行程、诗词和几种不同年龄的朗诵声放进同一张地图。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "dere-test": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Dere Test 围绕动漫角色表达好感的方式制作互动测验，并整理了 30 种角色原型。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bili-metro-85299116": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "梦想成为测评博主把观塘线的一段旅程做成了网页驾驶台。可以自己开车，也可以跟着自动驾驶观察沿途信号。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "mymingshu": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "小赫负责个人命书的产品设计、知识整理和内容方向，与团队一起制作可在线阅读的命理电子书。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "clockzone": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "ClockZone 把秒表、计时器、世界时钟和节日倒计时做成可以直接打开的网页工具。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "carhistory-cc": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "CarHistory.cc 把英国公开车检资料整理成单车记录与车型统计，也提供美国车辆识别号查询。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "bbshare-fire": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "bbshare 在夜空下搭了一张画板，让人用手指画线、盖章，再看自己画出的形状在水面上方散开。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "chen-e-frame": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Chen_E_ 从自己对北海道的想象出发，把雪地漫游和双反相机的操作过程放进了同一个网页。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "windart-tingfeng": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "tingfeng347 把唱片、折纸和陶轮搬进浏览器。作品集里有能单独玩的创作工具，也有可以彼此传递作品的窗景和花房。",
+  "featured": [
+   "windart-groove",
+   "windart-fold-type"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "starrysea1412": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "StarrySea1412 做了一个受重庆地形启发的城市生成器，让轻轨、桥梁和街道随山势与参数变化。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "justaboringname": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Justaboringname 发布了《游园》，把一座园林的夜色、灯火和环境声打包成一个能在浏览器运行的文件。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "cyanheads": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "cyanheads 把水母的游动和音乐合成结合起来，指尖划过的方向会同时改变触须轨迹和声音。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "joji228": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Joji228 用 SkyGlide 试验山地地形、风向和翼装操控，把起跑和开伞都交给玩家。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "jerryliu369": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "JerryLiu369 把一批独立小游戏放在 43gg 大厅，在项目清单里逐个注明玩法、协作模型和直接入口。",
+  "featured": [
+   "43gg-boba-soda",
+   "43gg-snow-rush"
+  ],
+  "source": "旷野根据公开资料整理"
+ },
+ "rezait00": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "RezAIT00 公开了 Port Solana 的街区设计、生成代码和协作记录。各区域由 GPT-6.3 Astra 分工制作，Claude Opus 5.5 负责统筹。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "sprinter-creator": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "GAMEDESIGN 制作了 Flash 小游戏 Sprinter。这里链接到第三方提供的浏览器试玩页。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ammosu": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "ammosu 公开了《Aurelia》的最初创作要求和开发记录，也记录了亲自试玩后如何调整镜头。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "shioa2006-game": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "shioa2006-game 为一组浏览器游戏设置了共同的创作起点，逐件记录生成模型、玩法和操作方式。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "skibitsky": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Gleb 把自己喜欢的电影交给模型作参考，做出一段发生在意大利小镇电台里的叙事游戏。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "ant-games-creator": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "由 TCAST Holdings 运营，制作物理模拟、动作和策略类浏览器游戏。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "jaydev-27": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "Jatin 用六幅会回应触碰的插画串起印度各地。每一站都有自己的色调、声音和花纹。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "vivytv-creator": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "把当季新番和往季动画整理在一个中文看番站里。",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ },
+ "fable-avsa": {
+  "badge": "",
+  "claim": "尚未认领",
+  "bio": "",
+  "featured": [],
+  "source": "旷野根据公开资料整理"
+ }
+}

@@ -390,3 +390,15 @@ html[data-theme="dark"] .appearance-toggle{background:rgba(255,255,255,.08)}
 @media (max-width:900px){.field-discover{max-width:min(620px,88%)}body[data-page="home"] .hero{padding-top:177px}}
 @media (max-width:620px){.field-discover{flex-direction:column;max-width:none}.roam-entry{align-self:flex-start}body[data-page="home"] .hero{padding-top:143px}}
 .masthead-inner{width:min(1224px,calc(100% - 48px));margin-inline:auto;padding:0}
+
+/* work guide + creator detail (原站详情字段) */
+.wd-guide{margin:30px 0}
+.wd-guide h2{font-size:23px;margin:0 0 12px}
+.wd-guide p{line-height:1.85;color:var(--text);margin:0 0 12px;font-size:16px}
+.wd-guide ul{line-height:1.8;color:var(--text)}
+.creator-badge{color:var(--accent);font-weight:700;letter-spacing:.08em;margin:0 0 8px}
+.claim-badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:12px}
+.creator-bio{font-size:17px;line-height:1.75;max-width:720px}
+.creator-source{border-top:1px solid var(--line);margin-top:36px;padding-top:22px;color:var(--muted)}
+.creator-source h2{font-size:19px;color:var(--ink)}
+.guide-link{margin:10px 0 0}
